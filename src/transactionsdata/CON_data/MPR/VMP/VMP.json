@@ -1,0 +1,106 @@
+{
+  "transaction": {
+    "transaction_code": "VMP",
+    "transaction_name": "View My Projects",
+    "action": "VIEW",
+    "module_code": "MPR",
+    "module_name": "My Projects",
+    "role_code": "CON"
+  },
+  "data": {
+    "projects": [
+      {
+        "code": "PRJ001",
+        "name": "SAP S/4HANA Implementation",
+        "client": "ABC Manufacturing Ltd",
+        "start": "01 Jan 2026",
+        "end": "30 Jun 2026",
+        "status": "On track",
+        "progress": 72,
+        "tasks": 12,
+        "color": "#5678e8"
+      },
+      {
+        "code": "PRJ002",
+        "name": "Finance Process Optimization",
+        "client": "XYZ Group",
+        "start": "15 Feb 2026",
+        "end": "31 Jul 2026",
+        "status": "At risk",
+        "progress": 48,
+        "tasks": 8,
+        "color": "#f3a34b"
+      },
+      {
+        "code": "PRJ003",
+        "name": "HR Digital Transformation",
+        "client": "Global Services Inc",
+        "start": "01 Mar 2026",
+        "end": "31 Dec 2026",
+        "status": "On track",
+        "progress": 36,
+        "tasks": 15,
+        "color": "#1ca884"
+      },
+      {
+        "code": "PRJ004",
+        "name": "Integration Platform Upgrade",
+        "client": "Alpha Logistics",
+        "start": "10 Apr 2026",
+        "end": "30 Sep 2026",
+        "status": "On hold",
+        "progress": 24,
+        "tasks": 5,
+        "color": "#a177df"
+      },
+      {
+        "code": "PRJ005",
+        "name": "Learning Management Rollout",
+        "client": "EduTech Solutions",
+        "start": "01 May 2026",
+        "end": "31 Oct 2026",
+        "status": "On track",
+        "progress": 81,
+        "tasks": 9,
+        "color": "#ef6d81"
+      },
+      {
+        "code": "PRJ006",
+        "name": "Customer Insights Portal",
+        "client": "Northstar Co.",
+        "start": "12 May 2026",
+        "end": "20 Nov 2026",
+        "status": "At risk",
+        "progress": 54,
+        "tasks": 11,
+        "color": "#36a5c8"
+      }
+    ],
+    "dashboardMetrics": {
+      "labels": [
+        "My projects",
+        "Open tasks",
+        "Pending submissions",
+        "On-time delivery"
+      ],
+      "values": [
+        "5",
+        "5",
+        "3",
+        "94%"
+      ],
+      "notes": [
+        "↑1  new this month",
+        "↑8%  vs. last month",
+        "2 due  this week",
+        "↑4.2%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

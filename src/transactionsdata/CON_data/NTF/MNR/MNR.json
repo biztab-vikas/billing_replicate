@@ -1,0 +1,55 @@
+{
+  "transaction": {
+    "transaction_code": "MNR",
+    "transaction_name": "Mark Notification Read",
+    "action": "UPDATE",
+    "module_code": "NTF",
+    "module_name": "Notifications",
+    "role_code": "CON"
+  },
+  "data": {
+    "notifications": [
+      {
+        "text": "Alex Morgan submitted a task for review",
+        "time": "12 min ago",
+        "read": false
+      },
+      {
+        "text": "Project milestone is due this week",
+        "time": "1 hour ago",
+        "read": false
+      },
+      {
+        "text": "Riya Patel completed a task",
+        "time": "Yesterday",
+        "read": true
+      }
+    ],
+    "dashboardMetrics": {
+      "labels": [
+        "My projects",
+        "Open tasks",
+        "Pending submissions",
+        "On-time delivery"
+      ],
+      "values": [
+        "5",
+        "5",
+        "3",
+        "94%"
+      ],
+      "notes": [
+        "↑1  new this month",
+        "↑8%  vs. last month",
+        "2 due  this week",
+        "↑4.2%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "BDOC_Response": {
+    "Header": {
+      "Request_ID": "REQ-100001",
+      "Correlation_ID": "CORR-100001",
+      "API_Name": "GET_PROJECT_TRACKER",
+      "API_Version": "1.0",
+      "Response_DateTime": "2026-11-04T10:35:00Z",
+      "Organization_ID": "ORG1001",
+      "User_ID": "USR1001",
+      "Status": "SUCCESS",
+      "Status_Code": "200",
+      "Message": "Project records retrieved successfully",
+      "Pagination": {
+        "Page_Number": 1,
+        "Page_Size": 20,
+        "Total_Records": 3,
+        "Total_Pages": 1,
+        "Has_Next_Page": false,
+        "Has_Previous_Page": false
+      },
+      "Summary": {
+        "Total_Records": 3,
+        "Active_Projects": 2,
+        "Completed_Projects": 1,
+        "On_Hold_Projects": 0
+      }
+    },
+    "Data": {
+      "Item": [
+        {
+          "Project_ID": "PRJ1001",
+          "Project_Name": "BIZTAB iTASK Development",
+          "Project_Description": "Development of iTASK application",
+          "Project_Status": "ACTIVE",
+          "Project_Owner": "USR1001",
+          "Project_Type": "INTERNAL",
+          "Priority": "HIGH",
+          "Start_Date": "2026-11-01",
+          "End_Date": "2026-12-31",
+          "Progress_Percentage": 65,
+          "Total_Tasks": 20,
+          "Completed_Tasks": 13,
+          "Pending_Tasks": 7,
+          "Created_Date": "2026-10-25T09:00:00Z"
+        },
+        {
+          "Project_ID": "PRJ1002",
+          "Project_Name": "BIZTAB HR Application",
+          "Project_Description": "Development of HR SaaS application",
+          "Project_Status": "ACTIVE",
+          "Project_Owner": "USR1002",
+          "Project_Type": "PRODUCT",
+          "Priority": "MEDIUM",
+          "Start_Date": "2026-11-05",
+          "End_Date": "2027-06-30",
+          "Progress_Percentage": 25,
+          "Total_Tasks": 40,
+          "Completed_Tasks": 10,
+          "Pending_Tasks": 30,
+          "Created_Date": "2026-10-28T10:00:00Z"
+        },
+        {
+          "Project_ID": "PRJ1003",
+          "Project_Name": "CRM Implementation",
+          "Project_Description": "CRM implementation project",
+          "Project_Status": "COMPLETED",
+          "Project_Owner": "USR1001",
+          "Project_Type": "CLIENT",
+          "Priority": "HIGH",
+          "Start_Date": "2026-09-01",
+          "End_Date": "2026-10-31",
+          "Progress_Percentage": 100,
+          "Total_Tasks": 15,
+          "Completed_Tasks": 15,
+          "Pending_Tasks": 0,
+          "Created_Date": "2026-08-25T09:00:00Z"
+        }
+      ]
+    }
+  }
+}

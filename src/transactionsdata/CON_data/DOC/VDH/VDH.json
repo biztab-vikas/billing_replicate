@@ -1,0 +1,63 @@
+{
+  "transaction": {
+    "transaction_code": "VDH",
+    "transaction_name": "View Document History",
+    "action": "VIEW",
+    "module_code": "DOC",
+    "module_name": "Documents & Evidence",
+    "role_code": "CON"
+  },
+  "data": {
+    "documents": [
+      {
+        "id": "DOC-001",
+        "name": "Project requirements.pdf",
+        "taskTitle": "Review stakeholder requirements",
+        "uploadedBy": "Alex Morgan",
+        "uploadedAt": "Oct 28, 2026",
+        "version": 1
+      }
+    ],
+    "workspace": {
+      "title": "Documents & evidence",
+      "desc": "Keep task files and project evidence together and easy to find.",
+      "icon": "▤",
+      "stat": "24",
+      "label": "files shared",
+      "actions": [
+        "Browse documents",
+        "Upload a document"
+      ],
+      "secondaryStat": "12",
+      "secondaryLabel": "active this month",
+      "tertiaryStat": "6",
+      "tertiaryLabel": "recent updates"
+    },
+    "dashboardMetrics": {
+      "labels": [
+        "My projects",
+        "Open tasks",
+        "Pending submissions",
+        "On-time delivery"
+      ],
+      "values": [
+        "5",
+        "5",
+        "3",
+        "94%"
+      ],
+      "notes": [
+        "↑1  new this month",
+        "↑8%  vs. last month",
+        "2 due  this week",
+        "↑4.2%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

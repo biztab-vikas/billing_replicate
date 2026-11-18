@@ -1,0 +1,71 @@
+{
+  "transaction": {
+    "transaction_code": "ARC",
+    "transaction_name": "Add Review Comment",
+    "action": "CREATE",
+    "module_code": "RVT",
+    "module_name": "Tracker",
+    "role_code": "REV"
+  },
+  "data": {
+    "submissions": [
+      {
+        "id": "SUB-1042",
+        "taskTitle": "Configure financial reporting structure",
+        "note": "Financial reporting structure is ready for review.",
+        "submittedBy": "Sadhvika",
+        "submittedAt": "Oct 29, 2026"
+      }
+    ],
+    "reviews": [
+      {
+        "id": "REV-1038",
+        "decision": "Approve",
+        "notes": "Requirements review completed.",
+        "reviewer": "Sadhvika",
+        "reviewedAt": "Oct 29, 2026"
+      }
+    ],
+    "workspace": {
+      "title": "Review queue",
+      "desc": "Submissions waiting for your review and decision.",
+      "icon": "◉",
+      "stat": "4",
+      "label": "tasks to review",
+      "actions": [
+        "Approve task",
+        "Request changes"
+      ],
+      "secondaryStat": "92%",
+      "secondaryLabel": "reviews on time",
+      "tertiaryStat": "6",
+      "tertiaryLabel": "recent updates"
+    },
+    "dashboardMetrics": {
+      "labels": [
+        "Projects to review",
+        "Tasks awaiting review",
+        "Reviewed this month",
+        "On-time decisions"
+      ],
+      "values": [
+        "4",
+        "3",
+        "18",
+        "92%"
+      ],
+      "notes": [
+        "↑1  new assignment",
+        "3 due  this week",
+        "↑12%  vs. last month",
+        "↑4%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "green",
+        "rose"
+      ]
+    }
+  }
+}

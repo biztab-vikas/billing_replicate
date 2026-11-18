@@ -1,0 +1,55 @@
+{
+  "transaction": {
+    "transaction_code": "VN",
+    "transaction_name": "View Notifications",
+    "action": "VIEW",
+    "module_code": "NTF",
+    "module_name": "Notification",
+    "role_code": "OWN"
+  },
+  "data": {
+    "notifications": [
+      {
+        "text": "Alex Morgan submitted a task for review",
+        "time": "12 min ago",
+        "read": false
+      },
+      {
+        "text": "Project milestone is due this week",
+        "time": "1 hour ago",
+        "read": false
+      },
+      {
+        "text": "Riya Patel completed a task",
+        "time": "Yesterday",
+        "read": true
+      }
+    ],
+    "dashboardMetrics": {
+      "labels": [
+        "Owned projects",
+        "Tasks in progress",
+        "Projects at risk",
+        "Team capacity"
+      ],
+      "values": [
+        "6",
+        "3",
+        "2",
+        "86%"
+      ],
+      "notes": [
+        "↑2  new this month",
+        "↑8%  vs. last month",
+        "↓1  vs. last week",
+        "↑4%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

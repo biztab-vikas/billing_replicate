@@ -1,0 +1,62 @@
+{
+  "transaction": {
+    "transaction_code": "RTF",
+    "transaction_name": "Respond to Feedback",
+    "action": "CREATE",
+    "module_code": "FBR",
+    "module_name": "Feedback & Reviews",
+    "role_code": "CON"
+  },
+  "data": {
+    "feedback": [
+      {
+        "id": "FB-001",
+        "taskTitle": "Review stakeholder requirements",
+        "author": "Jamie Davis",
+        "comment": "Please confirm the final stakeholder list.",
+        "createdAt": "Oct 29, 2026"
+      }
+    ],
+    "workspace": {
+      "title": "Feedback & reviews",
+      "desc": "Review comments, respond to feedback, and keep work moving.",
+      "icon": "▱",
+      "stat": "2",
+      "label": "new comments",
+      "actions": [
+        "View feedback",
+        "Open comment history"
+      ],
+      "secondaryStat": "12",
+      "secondaryLabel": "active this month",
+      "tertiaryStat": "6",
+      "tertiaryLabel": "recent updates"
+    },
+    "dashboardMetrics": {
+      "labels": [
+        "My projects",
+        "Open tasks",
+        "Pending submissions",
+        "On-time delivery"
+      ],
+      "values": [
+        "5",
+        "5",
+        "3",
+        "94%"
+      ],
+      "notes": [
+        "↑1  new this month",
+        "↑8%  vs. last month",
+        "2 due  this week",
+        "↑4.2%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

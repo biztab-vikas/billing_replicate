@@ -1,0 +1,100 @@
+{
+  "transaction": {
+    "transaction_code": "AST",
+    "transaction_name": "Assign Task",
+    "action": "UPDATE",
+    "module_code": "TMG",
+    "module_name": "Task Management",
+    "role_code": "OWN"
+  },
+  "data": {
+    "tasks": [
+      {
+        "id": "TSK-1042",
+        "title": "Configure financial reporting structure",
+        "project": "SAP S/4HANA Implementation",
+        "due": "Oct 30, 2026",
+        "status": "In progress",
+        "priority": "High",
+        "progress": 68,
+        "initials": "SK"
+      },
+      {
+        "id": "TSK-1038",
+        "title": "Review stakeholder requirements",
+        "project": "Finance Process Optimization",
+        "due": "Oct 31, 2026",
+        "status": "In review",
+        "priority": "Medium",
+        "progress": 100,
+        "initials": "AM"
+      },
+      {
+        "id": "TSK-1031",
+        "title": "Prepare user acceptance test plan",
+        "project": "HR Digital Transformation",
+        "due": "Nov 02, 2026",
+        "status": "To do",
+        "priority": "High",
+        "progress": 0,
+        "initials": "JD"
+      },
+      {
+        "id": "TSK-1027",
+        "title": "Map legacy data fields",
+        "project": "Integration Platform Upgrade",
+        "due": "Nov 04, 2026",
+        "status": "In progress",
+        "priority": "Medium",
+        "progress": 42,
+        "initials": "SK"
+      },
+      {
+        "id": "TSK-1022",
+        "title": "Finalize learning path content",
+        "project": "Learning Management Rollout",
+        "due": "Nov 06, 2026",
+        "status": "Done",
+        "priority": "Low",
+        "progress": 100,
+        "initials": "RP"
+      },
+      {
+        "id": "TSK-1019",
+        "title": "Validate API integration test cases",
+        "project": "Customer Insights Portal",
+        "due": "Nov 08, 2026",
+        "status": "In progress",
+        "priority": "High",
+        "progress": 75,
+        "initials": "AM"
+      }
+    ],
+    "dashboardMetrics": {
+      "labels": [
+        "Owned projects",
+        "Tasks in progress",
+        "Projects at risk",
+        "Team capacity"
+      ],
+      "values": [
+        "6",
+        "3",
+        "2",
+        "86%"
+      ],
+      "notes": [
+        "↑2  new this month",
+        "↑8%  vs. last month",
+        "↓1  vs. last week",
+        "↑4%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

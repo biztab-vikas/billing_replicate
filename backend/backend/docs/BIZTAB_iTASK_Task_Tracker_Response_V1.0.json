@@ -1,0 +1,75 @@
+{
+  "BDOC_Response": {
+    "Header": {
+      "Request_ID": "REQ-TASK-100001",
+      "Correlation_ID": "CORR-TASK-100001",
+      "API_Name": "GET_TASK_TRACKER",
+      "API_Version": "1.0",
+      "Response_DateTime": "2026-11-04T10:35:00Z",
+      "Organization_ID": "ORG1001",
+      "User_ID": "USR1001",
+      "Status": "SUCCESS",
+      "Status_Code": "200",
+      "Message": "Task records retrieved successfully",
+      "Pagination": {
+        "Page_Number": 1,
+        "Page_Size": 20,
+        "Total_Records": 2,
+        "Total_Pages": 1,
+        "Has_Next_Page": false,
+        "Has_Previous_Page": false
+      },
+      "Summary": {
+        "Total_Tasks": 2,
+        "Assigned_Tasks": 1,
+        "In_Progress_Tasks": 1,
+        "Completed_Tasks": 0,
+        "Overdue_Tasks": 0
+      }
+    },
+    "Data": {
+      "Item": [
+        {
+          "Task_ID": "TSK1001",
+          "Task_Name": "Develop Dashboard API",
+          "Task_Description": "Develop backend APIs for the iTASK dashboard",
+          "Project_ID": "PRJ1001",
+          "Project_Name": "BIZTAB iTASK Development",
+          "Task_Status": "ASSIGNED",
+          "Assigned_To": "USR1002",
+          "Assigned_To_Name": "Akshya",
+          "Assigned_By": "USR1001",
+          "Priority": "HIGH",
+          "Task_Type": "DEVELOPMENT",
+          "Start_Date": "2026-11-05",
+          "Due_Date": "2026-11-08",
+          "Progress_Percentage": 0,
+          "Estimated_Hours": 16,
+          "Actual_Hours": 0,
+          "Created_Date": "2026-11-03T09:00:00Z",
+          "Updated_Date": "2026-11-03T09:00:00Z"
+        },
+        {
+          "Task_ID": "TSK1002",
+          "Task_Name": "Design Dashboard UI",
+          "Task_Description": "Prepare dashboard UI screens and integrate API data",
+          "Project_ID": "PRJ1001",
+          "Project_Name": "BIZTAB iTASK Development",
+          "Task_Status": "IN_PROGRESS",
+          "Assigned_To": "USR1003",
+          "Assigned_To_Name": "Nikitha",
+          "Assigned_By": "USR1001",
+          "Priority": "MEDIUM",
+          "Task_Type": "DEVELOPMENT",
+          "Start_Date": "2026-11-03",
+          "Due_Date": "2026-11-10",
+          "Progress_Percentage": 40,
+          "Estimated_Hours": 24,
+          "Actual_Hours": 10,
+          "Created_Date": "2026-11-02T09:00:00Z",
+          "Updated_Date": "2026-11-04T09:00:00Z"
+        }
+      ]
+    }
+  }
+}

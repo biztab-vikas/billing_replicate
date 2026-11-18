@@ -1,0 +1,134 @@
+{
+  "transaction": {
+    "transaction_code": "CP",
+    "transaction_name": "Create Project",
+    "action": "CREATE",
+    "module_code": "PTR",
+    "module_name": "Project Tracker",
+    "role_code": "OWN"
+  },
+  "data": {
+    "projects": [
+      {
+        "code": "PRJ001",
+        "name": "SAP S/4HANA Implementation",
+        "client": "ABC Manufacturing Ltd",
+        "start": "01 Jan 2026",
+        "end": "30 Jun 2026",
+        "status": "On track",
+        "progress": 72,
+        "tasks": 12,
+        "color": "#5678e8"
+      },
+      {
+        "code": "PRJ002",
+        "name": "Finance Process Optimization",
+        "client": "XYZ Group",
+        "start": "15 Feb 2026",
+        "end": "31 Jul 2026",
+        "status": "At risk",
+        "progress": 48,
+        "tasks": 8,
+        "color": "#f3a34b"
+      },
+      {
+        "code": "PRJ003",
+        "name": "HR Digital Transformation",
+        "client": "Global Services Inc",
+        "start": "01 Mar 2026",
+        "end": "31 Dec 2026",
+        "status": "On track",
+        "progress": 36,
+        "tasks": 15,
+        "color": "#1ca884"
+      },
+      {
+        "code": "PRJ004",
+        "name": "Integration Platform Upgrade",
+        "client": "Alpha Logistics",
+        "start": "10 Apr 2026",
+        "end": "30 Sep 2026",
+        "status": "On hold",
+        "progress": 24,
+        "tasks": 5,
+        "color": "#a177df"
+      },
+      {
+        "code": "PRJ005",
+        "name": "Learning Management Rollout",
+        "client": "EduTech Solutions",
+        "start": "01 May 2026",
+        "end": "31 Oct 2026",
+        "status": "On track",
+        "progress": 81,
+        "tasks": 9,
+        "color": "#ef6d81"
+      },
+      {
+        "code": "PRJ006",
+        "name": "Customer Insights Portal",
+        "client": "Northstar Co.",
+        "start": "12 May 2026",
+        "end": "20 Nov 2026",
+        "status": "At risk",
+        "progress": 54,
+        "tasks": 11,
+        "color": "#36a5c8"
+      }
+    ],
+    "form": {
+      "owners": [
+        "Sadhvika",
+        "Alex Morgan",
+        "Jamie Davis",
+        "Riya Patel"
+      ],
+      "priorities": [
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "statuses": [
+        "Planning",
+        "On track",
+        "At risk",
+        "On hold"
+      ],
+      "teams": [
+        "Engineering",
+        "Product",
+        "Operations",
+        "Marketing",
+        "ABC Manufacturing Ltd"
+      ],
+      "defaultPriority": "Medium",
+      "defaultStatus": "Planning"
+    },
+    "dashboardMetrics": {
+      "labels": [
+        "Owned projects",
+        "Tasks in progress",
+        "Projects at risk",
+        "Team capacity"
+      ],
+      "values": [
+        "6",
+        "3",
+        "2",
+        "86%"
+      ],
+      "notes": [
+        "↑2  new this month",
+        "↑8%  vs. last month",
+        "↓1  vs. last week",
+        "↑4%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "BDOC_Request": {
+    "Header": {
+      "Request_ID": "REQ-100001",
+      "Correlation_ID": "CORR-100001",
+      "API_Name": "GET_PROJECT_TRACKER",
+      "API_Version": "1.0",
+      "Request_DateTime": "2026-11-04T10:30:00Z",
+      "Organization_ID": "ORG1001",
+      "User_ID": "USR1001",
+      "Filter": {
+        "Project_ID": [
+          "PRJ1001",
+          "PRJ1002"
+        ],
+        "Project_Name": null,
+        "Project_Status": [
+          "ACTIVE",
+          "IN_PROGRESS"
+        ],
+        "Project_Owner": [
+          "USR1001"
+        ],
+        "Project_Type": [
+          "INTERNAL",
+          "CLIENT"
+        ],
+        "Priority": [
+          "HIGH",
+          "MEDIUM"
+        ],
+        "Start_Date_From": "2026-11-01",
+        "Start_Date_To": "2026-11-30",
+        "End_Date_From": null,
+        "End_Date_To": null
+      },
+      "Pagination": {
+        "Page_Number": 1,
+        "Page_Size": 20
+      },
+      "Sorting": [
+        {
+          "Sort_Field": "Created_Date",
+          "Sort_Order": "DESC"
+        }
+      ]
+    },
+    "Data": {
+      "Item": []
+    }
+  }
+}

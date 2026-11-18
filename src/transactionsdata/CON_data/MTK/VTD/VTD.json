@@ -1,0 +1,82 @@
+{
+  "transaction": {
+    "transaction_code": "VTD",
+    "transaction_name": "View Task Details",
+    "action": "VIEW",
+    "module_code": "MTK",
+    "module_name": "My Tasks",
+    "role_code": "CON"
+  },
+  "data": {
+    "tasks": [
+      {
+        "id": "TSK1001",
+        "title": "Develop Dashboard API",
+        "description": "Develop backend APIs for the iTASK dashboard",
+        "project": "BIZTAB iTASK Development",
+        "projectId": "PRJ1001",
+        "due": "2026-11-08",
+        "startDate": "2026-11-05",
+        "status": "Assigned",
+        "priority": "High",
+        "taskType": "DEVELOPMENT",
+        "progress": 0,
+        "initials": "A",
+        "assignedTo": "USR1002",
+        "assignedToName": "Akshya",
+        "assignedBy": "USR1001",
+        "estimatedHours": 16,
+        "actualHours": 0,
+        "createdDate": "2026-11-03T09:00:00Z",
+        "updatedDate": "2026-11-03T09:00:00Z"
+      },
+      {
+        "id": "TSK1002",
+        "title": "Design Dashboard UI",
+        "description": "Prepare dashboard UI screens and integrate API data",
+        "project": "BIZTAB iTASK Development",
+        "projectId": "PRJ1001",
+        "due": "2026-11-10",
+        "startDate": "2026-11-03",
+        "status": "In progress",
+        "priority": "Medium",
+        "taskType": "DEVELOPMENT",
+        "progress": 40,
+        "initials": "N",
+        "assignedTo": "USR1003",
+        "assignedToName": "Nikitha",
+        "assignedBy": "USR1001",
+        "estimatedHours": 24,
+        "actualHours": 10,
+        "createdDate": "2026-11-02T09:00:00Z",
+        "updatedDate": "2026-11-04T09:00:00Z"
+      }
+    ],
+    "dashboardMetrics": {
+      "labels": [
+        "My projects",
+        "Open tasks",
+        "Pending submissions",
+        "On-time delivery"
+      ],
+      "values": [
+        "5",
+        "5",
+        "3",
+        "94%"
+      ],
+      "notes": [
+        "↑1  new this month",
+        "↑8%  vs. last month",
+        "2 due  this week",
+        "↑4.2%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

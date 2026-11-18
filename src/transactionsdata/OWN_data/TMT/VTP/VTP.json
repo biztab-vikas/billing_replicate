@@ -1,0 +1,76 @@
+{
+  "transaction": {
+    "transaction_code": "VTP",
+    "transaction_name": "View Team Progress",
+    "action": "VIEW",
+    "module_code": "TMT",
+    "module_name": "Team Tracker",
+    "role_code": "OWN"
+  },
+  "data": {
+    "team": [
+      {
+        "id": "USR-001",
+        "name": "Alex Morgan",
+        "role": "Contributor",
+        "workload": 78,
+        "openTasks": 4
+      },
+      {
+        "id": "USR-002",
+        "name": "Jamie Davis",
+        "role": "Contributor",
+        "workload": 64,
+        "openTasks": 3
+      },
+      {
+        "id": "USR-003",
+        "name": "Riya Patel",
+        "role": "Reviewer",
+        "workload": 52,
+        "openTasks": 2
+      }
+    ],
+    "workspace": {
+      "title": "Team workload",
+      "desc": "Get a clear view of capacity, delivery, and tasks that need attention.",
+      "icon": "♙",
+      "stat": "86%",
+      "label": "team capacity",
+      "actions": [
+        "View team progress",
+        "See overdue tasks"
+      ],
+      "secondaryStat": "12",
+      "secondaryLabel": "active this month",
+      "tertiaryStat": "6",
+      "tertiaryLabel": "recent updates"
+    },
+    "dashboardMetrics": {
+      "labels": [
+        "Owned projects",
+        "Tasks in progress",
+        "Projects at risk",
+        "Team capacity"
+      ],
+      "values": [
+        "6",
+        "3",
+        "2",
+        "86%"
+      ],
+      "notes": [
+        "↑2  new this month",
+        "↑8%  vs. last month",
+        "↓1  vs. last week",
+        "↑4%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

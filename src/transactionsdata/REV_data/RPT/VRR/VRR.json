@@ -1,0 +1,203 @@
+{
+  "transaction": {
+    "transaction_code": "VRR",
+    "transaction_name": "View Review Report",
+    "action": "VIEW",
+    "module_code": "RPT",
+    "module_name": "Report",
+    "role_code": "REV"
+  },
+  "data": {
+    "report": {
+      "projectCount": 6,
+      "taskCount": 6,
+      "onTimeDelivery": 94,
+      "projects": [
+        {
+          "code": "PRJ001",
+          "name": "SAP S/4HANA Implementation",
+          "client": "ABC Manufacturing Ltd",
+          "start": "01 Jan 2026",
+          "end": "30 Jun 2026",
+          "status": "On track",
+          "progress": 72,
+          "tasks": 12,
+          "color": "#5678e8"
+        },
+        {
+          "code": "PRJ002",
+          "name": "Finance Process Optimization",
+          "client": "XYZ Group",
+          "start": "15 Feb 2026",
+          "end": "31 Jul 2026",
+          "status": "At risk",
+          "progress": 48,
+          "tasks": 8,
+          "color": "#f3a34b"
+        },
+        {
+          "code": "PRJ003",
+          "name": "HR Digital Transformation",
+          "client": "Global Services Inc",
+          "start": "01 Mar 2026",
+          "end": "31 Dec 2026",
+          "status": "On track",
+          "progress": 36,
+          "tasks": 15,
+          "color": "#1ca884"
+        },
+        {
+          "code": "PRJ004",
+          "name": "Integration Platform Upgrade",
+          "client": "Alpha Logistics",
+          "start": "10 Apr 2026",
+          "end": "30 Sep 2026",
+          "status": "On hold",
+          "progress": 24,
+          "tasks": 5,
+          "color": "#a177df"
+        },
+        {
+          "code": "PRJ005",
+          "name": "Learning Management Rollout",
+          "client": "EduTech Solutions",
+          "start": "01 May 2026",
+          "end": "31 Oct 2026",
+          "status": "On track",
+          "progress": 81,
+          "tasks": 9,
+          "color": "#ef6d81"
+        },
+        {
+          "code": "PRJ006",
+          "name": "Customer Insights Portal",
+          "client": "Northstar Co.",
+          "start": "12 May 2026",
+          "end": "20 Nov 2026",
+          "status": "At risk",
+          "progress": 54,
+          "tasks": 11,
+          "color": "#36a5c8"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "TSK-1042",
+          "title": "Configure financial reporting structure",
+          "project": "SAP S/4HANA Implementation",
+          "due": "Oct 30, 2026",
+          "status": "In progress",
+          "priority": "High",
+          "progress": 68,
+          "initials": "SK"
+        },
+        {
+          "id": "TSK-1038",
+          "title": "Review stakeholder requirements",
+          "project": "Finance Process Optimization",
+          "due": "Oct 31, 2026",
+          "status": "In review",
+          "priority": "Medium",
+          "progress": 100,
+          "initials": "AM"
+        },
+        {
+          "id": "TSK-1031",
+          "title": "Prepare user acceptance test plan",
+          "project": "HR Digital Transformation",
+          "due": "Nov 02, 2026",
+          "status": "To do",
+          "priority": "High",
+          "progress": 0,
+          "initials": "JD"
+        },
+        {
+          "id": "TSK-1027",
+          "title": "Map legacy data fields",
+          "project": "Integration Platform Upgrade",
+          "due": "Nov 04, 2026",
+          "status": "In progress",
+          "priority": "Medium",
+          "progress": 42,
+          "initials": "SK"
+        },
+        {
+          "id": "TSK-1022",
+          "title": "Finalize learning path content",
+          "project": "Learning Management Rollout",
+          "due": "Nov 06, 2026",
+          "status": "Done",
+          "priority": "Low",
+          "progress": 100,
+          "initials": "RP"
+        },
+        {
+          "id": "TSK-1019",
+          "title": "Validate API integration test cases",
+          "project": "Customer Insights Portal",
+          "due": "Nov 08, 2026",
+          "status": "In progress",
+          "priority": "High",
+          "progress": 75,
+          "initials": "AM"
+        }
+      ]
+    },
+    "workspace": {
+      "title": "Reports & insights",
+      "desc": "Explore delivery trends and export a clear project snapshot.",
+      "icon": "▥",
+      "stat": "94%",
+      "label": "on-time delivery",
+      "actions": [
+        "Project progress",
+        "Task completion"
+      ],
+      "report": true,
+      "secondaryStat": "12",
+      "secondaryLabel": "active this month",
+      "tertiaryStat": "↑ 12%",
+      "tertiaryLabel": "vs. last period",
+      "trend": [
+        42,
+        60,
+        48,
+        78,
+        67,
+        90,
+        76,
+        100,
+        82,
+        94,
+        71,
+        88
+      ]
+    },
+    "dashboardMetrics": {
+      "labels": [
+        "Projects to review",
+        "Tasks awaiting review",
+        "Reviewed this month",
+        "On-time decisions"
+      ],
+      "values": [
+        "4",
+        "3",
+        "18",
+        "92%"
+      ],
+      "notes": [
+        "↑1  new assignment",
+        "3 due  this week",
+        "↑12%  vs. last month",
+        "↑4%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "green",
+        "rose"
+      ]
+    }
+  }
+}

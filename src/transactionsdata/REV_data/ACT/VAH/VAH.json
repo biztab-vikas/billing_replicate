@@ -1,0 +1,91 @@
+{
+  "transaction": {
+    "transaction_code": "VAH",
+    "transaction_name": "View Activity History",
+    "action": "VIEW",
+    "module_code": "ACT",
+    "module_name": "Activity Management",
+    "role_code": "REV"
+  },
+  "data": {
+    "activities": [
+      {
+        "taskName": "Validate API integration test cases",
+        "actor": "Sadhvika Nallathigala",
+        "eventType": "status_changed",
+        "createdAt": "2026-11-16T00:01:48.6095845+05:30",
+        "id": "ACT-LIVE-01",
+        "projectName": "Customer Insights Portal",
+        "newValue": "In progress",
+        "tone": "amber",
+        "oldValue": "To do",
+        "action": "changed task status",
+        "taskId": "TSK-1019"
+      },
+      {
+        "taskName": "Map legacy data fields",
+        "actor": "Alex Morgan",
+        "eventType": "progress_updated",
+        "createdAt": "2026-11-15T23:25:48.6095845+05:30",
+        "id": "ACT-LIVE-02",
+        "projectName": "Integration Platform Upgrade",
+        "newValue": "42%",
+        "tone": "blue",
+        "oldValue": "35%",
+        "action": "updated task progress",
+        "taskId": "TSK-1027"
+      },
+      {
+        "taskName": "Review stakeholder requirements",
+        "actor": "Riya Patel",
+        "eventType": "review_updated",
+        "createdAt": "2026-11-15T22:13:48.6095845+05:30",
+        "id": "ACT-LIVE-03",
+        "projectName": "Finance Process Optimization",
+        "newValue": "In review",
+        "tone": "violet",
+        "oldValue": "In progress",
+        "action": "submitted review notes",
+        "taskId": "TSK-1038"
+      },
+      {
+        "taskName": "Configure financial reporting structure",
+        "actor": "Jamie Davis",
+        "eventType": "comment_added",
+        "createdAt": "2026-11-15T19:13:48.6095845+05:30",
+        "id": "ACT-LIVE-04",
+        "projectName": "SAP S/4HANA Implementation",
+        "detail": "Clarified the reporting requirements",
+        "tone": "green",
+        "action": "added a task comment",
+        "taskId": "TSK-1042"
+      },
+      {
+        "taskName": "Confirm project milestones",
+        "actor": "Sadhvika Nallathigala",
+        "eventType": "task_created",
+        "createdAt": "2026-11-15T00:13:48.6095845+05:30",
+        "id": "ACT-LIVE-05",
+        "projectName": "Learning Management Rollout",
+        "tone": "blue",
+        "action": "created a task",
+        "taskId": "TSK-1049"
+      }
+    ],
+    "workspace": {
+      "title": "Task activity",
+      "desc": "Review work updates, blockers, and progress recorded across your workspace.",
+      "icon": "◷",
+      "stat": "18",
+      "label": "updates this week",
+      "actions": [
+        "View activity history",
+        "Log activity"
+      ],
+      "secondaryStat": "7",
+      "secondaryLabel": "team contributors",
+      "tertiaryStat": "3",
+      "tertiaryLabel": "recent task updates"
+    }
+  }
+}

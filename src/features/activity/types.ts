@@ -1,0 +1,1 @@
+export type ActivityEntry = { id:string; summary:string; details:string; createdBy:string; createdAt:string; taskId?:string; taskName?:string; projectName?:string; activityType?:string; hours?:number };

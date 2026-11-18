@@ -1,0 +1,82 @@
+{
+  "transaction": {
+    "transaction_code": "CDA",
+    "transaction_name": "Create Daily Activity",
+    "action": "CREATE",
+    "module_code": "DA",
+    "module_name": "My Daily Activity",
+    "role_code": "CON"
+  },
+  "data": {
+    "activities": [
+      {
+        "id": "ACT-001",
+        "initials": "AM",
+        "name": "Alex Morgan",
+        "action": "submitted a task for review",
+        "detail": "Review stakeholder requirements",
+        "time": "12 min ago",
+        "tone": "blue"
+      },
+      {
+        "id": "ACT-002",
+        "initials": "JD",
+        "name": "Jamie Davis",
+        "action": "added a comment to",
+        "detail": "UAT test plan",
+        "time": "48 min ago",
+        "tone": "violet"
+      },
+      {
+        "id": "ACT-003",
+        "initials": "RP",
+        "name": "Riya Patel",
+        "action": "completed",
+        "detail": "Learning path content",
+        "time": "2 hours ago",
+        "tone": "green"
+      }
+    ],
+    "workspace": {
+      "title": "Your activity log",
+      "desc": "Capture progress, blockers, and the work you completed each day.",
+      "icon": "◷",
+      "stat": "8.5h",
+      "label": "logged this week",
+      "actions": [
+        "View activity history",
+        "Add a daily update"
+      ],
+      "secondaryStat": "12",
+      "secondaryLabel": "active this month",
+      "tertiaryStat": "6",
+      "tertiaryLabel": "recent updates"
+    },
+    "dashboardMetrics": {
+      "labels": [
+        "My projects",
+        "Open tasks",
+        "Pending submissions",
+        "On-time delivery"
+      ],
+      "values": [
+        "5",
+        "5",
+        "3",
+        "94%"
+      ],
+      "notes": [
+        "↑1  new this month",
+        "↑8%  vs. last month",
+        "2 due  this week",
+        "↑4.2%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

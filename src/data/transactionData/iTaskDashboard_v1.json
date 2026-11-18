@@ -1,0 +1,636 @@
+{
+  "iTaskDashboard": {
+    "UserEmail": "someswar@biztab.ai",
+    "UserName": "Someswar Kottapili",
+    "AppUrl": "http://icfai.bis.biztab.ai",
+    "UserRoles": [
+      {
+        "role_code": "CON",
+        "role_name": "Contributor",
+        "modules": [
+          {
+            "module_code": "MPR",
+            "module_name": "My Projects",
+            "transactions": [
+              {
+                "transaction_code": "VMP",
+                "transaction_name": "View My Projects",
+                "action": "VIEW",
+                "transaction_icon": "folder-open"
+              },
+              {
+                "transaction_code": "VPD",
+                "transaction_name": "View Project Details",
+                "action": "VIEW",
+                "transaction_icon": "file-search"
+              },
+              {
+                "transaction_code": "VPT",
+                "transaction_name": "View Project Tasks",
+                "action": "VIEW",
+                "transaction_icon": "list-checks"
+              }
+            ],
+            "module_icon": "folder-kanban"
+          },
+          {
+            "module_code": "MTK",
+            "module_name": "My Tasks",
+            "transactions": [
+              {
+                "transaction_code": "VMT",
+                "transaction_name": "View My Tasks",
+                "action": "VIEW",
+                "transaction_icon": "clipboard-list"
+              },
+              {
+                "transaction_code": "VTD",
+                "transaction_name": "View Task Details",
+                "action": "VIEW",
+                "transaction_icon": "file-search"
+              },
+              {
+                "transaction_code": "UTS",
+                "transaction_name": "Update Task Status",
+                "action": "UPDATE",
+                "transaction_icon": "list-checks"
+              },
+              {
+                "transaction_code": "UTP",
+                "transaction_name": "Update Task Progress",
+                "action": "UPDATE",
+                "transaction_icon": "chart-column"
+              }
+            ],
+            "module_icon": "clipboard-list"
+          },
+          {
+            "module_code": "DA",
+            "module_name": "My Daily Activity",
+            "transactions": [
+              {
+                "transaction_code": "VDA",
+                "transaction_name": "View Daily Activity",
+                "action": "VIEW",
+                "transaction_icon": "clock-history"
+              },
+              {
+                "transaction_code": "CDA",
+                "transaction_name": "Create Daily Activity",
+                "action": "CREATE",
+                "transaction_icon": "plus"
+              },
+              {
+                "transaction_code": "UDA",
+                "transaction_name": "Update Daily Activity",
+                "action": "UPDATE",
+                "transaction_icon": "pencil"
+              },
+              {
+                "transaction_code": "VAH",
+                "transaction_name": "View Activity History",
+                "action": "VIEW",
+                "transaction_icon": "history"
+              }
+            ],
+            "module_icon": "clock-history"
+          },
+          {
+            "module_code": "MSB",
+            "module_name": "My Submissions",
+            "transactions": [
+              {
+                "transaction_code": "VMS",
+                "transaction_name": "View My Submissions",
+                "action": "VIEW",
+                "transaction_icon": "inbox"
+              },
+              {
+                "transaction_code": "CS",
+                "transaction_name": "Create Submission",
+                "action": "CREATE",
+                "transaction_icon": "plus"
+              },
+              {
+                "transaction_code": "UDS",
+                "transaction_name": "Update Draft Submission",
+                "action": "UPDATE",
+                "transaction_icon": "pencil"
+              },
+              {
+                "transaction_code": "SFR",
+                "transaction_name": "Submit for Review",
+                "action": "SUBMIT",
+                "transaction_icon": "send"
+              },
+              {
+                "transaction_code": "VSH",
+                "transaction_name": "View Submission History",
+                "action": "VIEW",
+                "transaction_icon": "history"
+              }
+            ],
+            "module_icon": "upload"
+          },
+          {
+            "module_code": "DOC",
+            "module_name": "Documents & Evidence",
+            "transactions": [
+              {
+                "transaction_code": "VTDO",
+                "transaction_name": "View Task Documents",
+                "action": "VIEW",
+                "transaction_icon": "file-text"
+              },
+              {
+                "transaction_code": "UD",
+                "transaction_name": "Upload Document",
+                "action": "CREATE",
+                "transaction_icon": "upload"
+              },
+              {
+                "transaction_code": "DD",
+                "transaction_name": "Download Document",
+                "action": "DOWNLOAD",
+                "transaction_icon": "download"
+              },
+              {
+                "transaction_code": "VDH",
+                "transaction_name": "View Document History",
+                "action": "VIEW",
+                "transaction_icon": "history"
+              },
+              {
+                "transaction_code": "ADV",
+                "transaction_name": "Add Document Version",
+                "action": "CREATE",
+                "transaction_icon": "layers"
+              }
+            ],
+            "module_icon": "file-text"
+          },
+          {
+            "module_code": "FBR",
+            "module_name": "Feedback & Reviews",
+            "transactions": [
+              {
+                "transaction_code": "VRF",
+                "transaction_name": "View Review Feedback",
+                "action": "VIEW",
+                "transaction_icon": "message-square"
+              },
+              {
+                "transaction_code": "VCH",
+                "transaction_name": "View Comment History",
+                "action": "VIEW",
+                "transaction_icon": "messages-square"
+              },
+              {
+                "transaction_code": "ATC",
+                "transaction_name": "Add Task Comment",
+                "action": "CREATE",
+                "transaction_icon": "message-plus"
+              },
+              {
+                "transaction_code": "RTF",
+                "transaction_name": "Respond to Feedback",
+                "action": "CREATE",
+                "transaction_icon": "reply"
+              }
+            ],
+            "module_icon": "message-square"
+          },
+          {
+            "module_code": "NTF",
+            "module_name": "Notifications",
+            "transactions": [
+              {
+                "transaction_code": "VN",
+                "transaction_name": "View Notifications",
+                "action": "VIEW",
+                "transaction_icon": "bell"
+              },
+              {
+                "transaction_code": "MNR",
+                "transaction_name": "Mark Notification Read",
+                "action": "UPDATE",
+                "transaction_icon": "check"
+              }
+            ],
+            "module_icon": "bell"
+          },
+          {
+            "module_code": "RPT",
+            "module_name": "Reports",
+            "transactions": [
+              {
+                "transaction_code": "VMPR",
+                "transaction_name": "View My Progress Report",
+                "action": "VIEW",
+                "transaction_icon": "chart-column"
+              },
+              {
+                "transaction_code": "VMTR",
+                "transaction_name": "View My Task Report",
+                "action": "VIEW",
+                "transaction_icon": "chart-column"
+              },
+              {
+                "transaction_code": "EMR",
+                "transaction_name": "Export My Report",
+                "action": "EXPORT",
+                "transaction_icon": "download"
+              }
+            ],
+            "module_icon": "chart-column"
+          }
+        ]
+      },
+      {
+        "role_code": "REV",
+        "role_name": "Reviewer",
+        "modules": [
+          {
+            "module_code": "PRT",
+            "module_name": "Project Review Tracker",
+            "transactions": [
+              {
+                "transaction_code": "VPRL",
+                "transaction_name": "View Project Review List",
+                "action": "VIEW",
+                "transaction_icon": "clipboard-check"
+              },
+              {
+                "transaction_code": "VPRD",
+                "transaction_name": "View Project Details",
+                "action": "VIEW",
+                "transaction_icon": "file-search"
+              },
+              {
+                "transaction_code": "VPT",
+                "transaction_name": "View Project Tasks",
+                "action": "VIEW",
+                "transaction_icon": "list-checks"
+              },
+              {
+                "transaction_code": "VPP",
+                "transaction_name": "View Project Progress",
+                "action": "VIEW",
+                "transaction_icon": "chart-column"
+              }
+            ],
+            "module_icon": "folder-kanban"
+          },
+          {
+            "module_code": "URT",
+            "module_name": "User Review Tracker",
+            "transactions": [
+              {
+                "transaction_code": "VURL",
+                "transaction_name": "View User Review List",
+                "action": "VIEW",
+                "transaction_icon": "users"
+              },
+              {
+                "transaction_code": "VUS",
+                "transaction_name": "View User Submissions",
+                "action": "VIEW",
+                "transaction_icon": "inbox"
+              },
+              {
+                "transaction_code": "VURH",
+                "transaction_name": "View User Review History",
+                "action": "VIEW",
+                "transaction_icon": "history"
+              }
+            ],
+            "module_icon": "users"
+          },
+          {
+            "module_code": "RVT",
+            "module_name": "Tracker",
+            "transactions": [
+              {
+                "transaction_code": "VRQ",
+                "transaction_name": "View Review Queue",
+                "action": "VIEW",
+                "transaction_icon": "inbox"
+              },
+              {
+                "transaction_code": "VTRE",
+                "transaction_name": "View Task Review",
+                "action": "VIEW",
+                "transaction_icon": "clipboard-check"
+              },
+              {
+                "transaction_code": "VSD",
+                "transaction_name": "View Submitted Documents",
+                "action": "VIEW",
+                "transaction_icon": "file-text"
+              },
+              {
+                "transaction_code": "VTCH",
+                "transaction_name": "View Task Comment History",
+                "action": "VIEW",
+                "transaction_icon": "messages-square"
+              },
+              {
+                "transaction_code": "ARC",
+                "transaction_name": "Add Review Comment",
+                "action": "CREATE",
+                "transaction_icon": "message-plus"
+              },
+              {
+                "transaction_code": "APT",
+                "transaction_name": "Approve Task",
+                "action": "APPROVE",
+                "transaction_icon": "circle-check"
+              },
+              {
+                "transaction_code": "RTC",
+                "transaction_name": "Request Task Changes",
+                "action": "UPDATE",
+                "transaction_icon": "rotate-ccw"
+              },
+              {
+                "transaction_code": "RT",
+                "transaction_name": "Reject Task",
+                "action": "REJECT",
+                "transaction_icon": "circle-x"
+              },
+              {
+                "transaction_code": "VRH",
+                "transaction_name": "View Review History",
+                "action": "VIEW",
+                "transaction_icon": "history"
+              }
+            ],
+            "module_icon": "target"
+          },
+          {
+            "module_code": "ACT",
+            "module_name": "Activity Management",
+            "transactions": [
+              { "transaction_code": "VDA", "transaction_name": "View Task Activity", "action": "VIEW", "transaction_icon": "clock-history" },
+              { "transaction_code": "CDA", "transaction_name": "Log Activity", "action": "CREATE", "transaction_icon": "plus" },
+              { "transaction_code": "VAH", "transaction_name": "View Activity History", "action": "VIEW", "transaction_icon": "history" }
+            ],
+            "module_icon": "clock-history"
+          },
+          {
+            "module_code": "NTF",
+            "module_name": "Notification",
+            "transactions": [
+              {
+                "transaction_code": "VN",
+                "transaction_name": "View Notifications",
+                "action": "VIEW",
+                "transaction_icon": "bell"
+              },
+              {
+                "transaction_code": "VPRA",
+                "transaction_name": "View Pending Review Alerts",
+                "action": "VIEW",
+                "transaction_icon": "bell"
+              },
+              {
+                "transaction_code": "MNR",
+                "transaction_name": "Mark Notification Read",
+                "action": "UPDATE",
+                "transaction_icon": "check"
+              }
+            ],
+            "module_icon": "bell"
+          },
+          {
+            "module_code": "RPT",
+            "module_name": "Report",
+            "transactions": [
+              {
+                "transaction_code": "VRR",
+                "transaction_name": "View Review Report",
+                "action": "VIEW",
+                "transaction_icon": "chart-column"
+              },
+              {
+                "transaction_code": "VRT",
+                "transaction_name": "View Review Turnaround",
+                "action": "VIEW",
+                "transaction_icon": "clock-history"
+              },
+              {
+                "transaction_code": "VRW",
+                "transaction_name": "View Reviewer Workload",
+                "action": "VIEW",
+                "transaction_icon": "users"
+              },
+              {
+                "transaction_code": "ERR",
+                "transaction_name": "Export Review Report",
+                "action": "EXPORT",
+                "transaction_icon": "download"
+              }
+            ],
+            "module_icon": "chart-column"
+          }
+        ]
+      },
+      {
+        "role_code": "OWN",
+        "role_name": "Owner",
+        "modules": [
+          {
+            "module_code": "PTR",
+            "module_name": "Project Tracker",
+            "transactions": [
+              {
+                "transaction_code": "VOP",
+                "transaction_name": "View Owned Projects",
+                "action": "VIEW",
+                "transaction_icon": "folder-open"
+              },
+              {
+                "transaction_code": "CP",
+                "transaction_name": "Create Project",
+                "action": "CREATE",
+                "transaction_icon": "plus"
+              },
+              {
+                "transaction_code": "UP",
+                "transaction_name": "Update Project",
+                "action": "UPDATE",
+                "transaction_icon": "pencil"
+              },
+              {
+                "transaction_code": "VPD",
+                "transaction_name": "View Project Details",
+                "action": "VIEW",
+                "transaction_icon": "file-search"
+              },
+              {
+                "transaction_code": "MPM",
+                "transaction_name": "Manage Project Members",
+                "action": "UPDATE",
+                "transaction_icon": "users"
+              }
+            ],
+            "module_icon": "folder-kanban"
+          },
+          {
+            "module_code": "MTH",
+            "module_name": "My Things",
+            "transactions": [
+              {
+                "transaction_code": "VMT",
+                "transaction_name": "View My Tasks",
+                "action": "VIEW",
+                "transaction_icon": "clipboard-list"
+              }
+            ],
+            "module_icon": "clipboard-list"
+          },
+          {
+            "module_code": "TMG",
+            "module_name": "Task Management",
+            "transactions": [
+              {
+                "transaction_code": "VPT",
+                "transaction_name": "View Project Tasks",
+                "action": "VIEW",
+                "transaction_icon": "list-checks"
+              },
+              {
+                "transaction_code": "CT",
+                "transaction_name": "Create Task",
+                "action": "CREATE",
+                "transaction_icon": "plus"
+              },
+              {
+                "transaction_code": "AST",
+                "transaction_name": "Assign Task",
+                "action": "UPDATE",
+                "transaction_icon": "user-plus"
+              },
+              {
+                "transaction_code": "UT",
+                "transaction_name": "Update Task",
+                "action": "UPDATE",
+                "transaction_icon": "pencil"
+              },
+              {
+                "transaction_code": "MTD",
+                "transaction_name": "Manage Task Dependencies",
+                "action": "UPDATE",
+                "transaction_icon": "link"
+              },
+              {
+                "transaction_code": "VTH",
+                "transaction_name": "View Task History",
+                "action": "VIEW",
+                "transaction_icon": "history"
+              }
+            ],
+            "module_icon": "clipboard-list"
+          },
+          {
+            "module_code": "TMT",
+            "module_name": "Team Tracker",
+            "transactions": [
+              {
+                "transaction_code": "VTW",
+                "transaction_name": "View Team Workload",
+                "action": "VIEW",
+                "transaction_icon": "users"
+              },
+              {
+                "transaction_code": "VTP",
+                "transaction_name": "View Team Progress",
+                "action": "VIEW",
+                "transaction_icon": "chart-column"
+              },
+              {
+                "transaction_code": "VOT",
+                "transaction_name": "View Overdue Tasks",
+                "action": "VIEW",
+                "transaction_icon": "clock-alert"
+              },
+              {
+                "transaction_code": "VPRS",
+                "transaction_name": "View Project Risks",
+                "action": "VIEW",
+                "transaction_icon": "triangle-alert"
+              }
+            ],
+            "module_icon": "users"
+          },
+          {
+            "module_code": "ACT",
+            "module_name": "Activity Management",
+            "transactions": [
+              { "transaction_code": "VDA", "transaction_name": "View Task Activity", "action": "VIEW", "transaction_icon": "clock-history" },
+              { "transaction_code": "CDA", "transaction_name": "Log Activity", "action": "CREATE", "transaction_icon": "plus" },
+              { "transaction_code": "VAH", "transaction_name": "View Activity History", "action": "VIEW", "transaction_icon": "history" }
+            ],
+            "module_icon": "clock-history"
+          },
+          {
+            "module_code": "NTF",
+            "module_name": "Notification",
+            "transactions": [
+              {
+                "transaction_code": "VN",
+                "transaction_name": "View Notifications",
+                "action": "VIEW",
+                "transaction_icon": "bell"
+              },
+              {
+                "transaction_code": "VPA",
+                "transaction_name": "View Project Alerts",
+                "action": "VIEW",
+                "transaction_icon": "bell"
+              },
+              {
+                "transaction_code": "MNR",
+                "transaction_name": "Mark Notification Read",
+                "action": "UPDATE",
+                "transaction_icon": "check"
+              }
+            ],
+            "module_icon": "bell"
+          },
+          {
+            "module_code": "RPT",
+            "module_name": "Report",
+            "transactions": [
+              {
+                "transaction_code": "VPRT",
+                "transaction_name": "View Project Report",
+                "action": "VIEW",
+                "transaction_icon": "chart-column"
+              },
+              {
+                "transaction_code": "VTRP",
+                "transaction_name": "View Task Report",
+                "action": "VIEW",
+                "transaction_icon": "chart-column"
+              },
+              {
+                "transaction_code": "VTMR",
+                "transaction_name": "View Team Report",
+                "action": "VIEW",
+                "transaction_icon": "users"
+              },
+              {
+                "transaction_code": "EPR",
+                "transaction_name": "Export Project Report",
+                "action": "EXPORT",
+                "transaction_icon": "download"
+              }
+            ],
+            "module_icon": "chart-column"
+          }
+        ]
+      }
+    ]
+  }
+}

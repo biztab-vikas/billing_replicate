@@ -1,0 +1,55 @@
+{
+  "transaction": {
+    "transaction_code": "VPRA",
+    "transaction_name": "View Pending Review Alerts",
+    "action": "VIEW",
+    "module_code": "NTF",
+    "module_name": "Notification",
+    "role_code": "REV"
+  },
+  "data": {
+    "notifications": [
+      {
+        "text": "Alex Morgan submitted a task for review",
+        "time": "12 min ago",
+        "read": false
+      },
+      {
+        "text": "Project milestone is due this week",
+        "time": "1 hour ago",
+        "read": false
+      },
+      {
+        "text": "Riya Patel completed a task",
+        "time": "Yesterday",
+        "read": true
+      }
+    ],
+    "dashboardMetrics": {
+      "labels": [
+        "Projects to review",
+        "Tasks awaiting review",
+        "Reviewed this month",
+        "On-time decisions"
+      ],
+      "values": [
+        "4",
+        "3",
+        "18",
+        "92%"
+      ],
+      "notes": [
+        "↑1  new assignment",
+        "3 due  this week",
+        "↑12%  vs. last month",
+        "↑4%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "green",
+        "rose"
+      ]
+    }
+  }
+}

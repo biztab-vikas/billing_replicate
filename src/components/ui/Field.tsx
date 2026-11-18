@@ -1,0 +1,1 @@
+export function Field({label,name,placeholder,type='text',required=false,defaultValue}:{label:string;name:string;placeholder?:string;type?:string;required?:boolean;defaultValue?:string}) { return <label className="field-label">{label}<input name={name} type={type} placeholder={placeholder} required={required} defaultValue={defaultValue}/></label>; }

@@ -1,0 +1,62 @@
+{
+  "transaction": {
+    "transaction_code": "VMS",
+    "transaction_name": "View My Submissions",
+    "action": "VIEW",
+    "module_code": "MSB",
+    "module_name": "My Submissions",
+    "role_code": "CON"
+  },
+  "data": {
+    "submissions": [
+      {
+        "id": "SUB-1042",
+        "taskTitle": "Configure financial reporting structure",
+        "note": "Financial reporting structure is ready for review.",
+        "submittedBy": "Sadhvika",
+        "submittedAt": "Oct 29, 2026"
+      }
+    ],
+    "workspace": {
+      "title": "Submissions",
+      "desc": "Send completed work to reviewers and follow each decision.",
+      "icon": "⇧",
+      "stat": "3",
+      "label": "awaiting review",
+      "actions": [
+        "Draft submissions",
+        "Submission history"
+      ],
+      "secondaryStat": "12",
+      "secondaryLabel": "active this month",
+      "tertiaryStat": "6",
+      "tertiaryLabel": "recent updates"
+    },
+    "dashboardMetrics": {
+      "labels": [
+        "My projects",
+        "Open tasks",
+        "Pending submissions",
+        "On-time delivery"
+      ],
+      "values": [
+        "5",
+        "5",
+        "3",
+        "94%"
+      ],
+      "notes": [
+        "↑1  new this month",
+        "↑8%  vs. last month",
+        "2 due  this week",
+        "↑4.2%  vs. last month"
+      ],
+      "tones": [
+        "blue",
+        "amber",
+        "rose",
+        "green"
+      ]
+    }
+  }
+}

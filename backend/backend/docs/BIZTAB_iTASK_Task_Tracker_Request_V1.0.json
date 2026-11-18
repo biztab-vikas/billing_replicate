@@ -1,0 +1,59 @@
+{
+  "BDOC_Request": {
+    "Header": {
+      "Request_ID": "REQ-TASK-100001",
+      "Correlation_ID": "CORR-TASK-100001",
+      "API_Name": "GET_TASK_TRACKER",
+      "API_Version": "1.0",
+      "Request_DateTime": "2026-11-04T10:30:00Z",
+      "Organization_ID": "ORG1001",
+      "User_ID": "USR1001",
+      "Filter": {
+        "Task_ID": [
+          "TSK1001",
+          "TSK1002"
+        ],
+        "Task_Name": null,
+        "Project_ID": [
+          "PRJ1001"
+        ],
+        "Task_Status": [
+          "ASSIGNED",
+          "IN_PROGRESS"
+        ],
+        "Assigned_To": [
+          "USR1002",
+          "USR1003"
+        ],
+        "Assigned_By": [
+          "USR1001"
+        ],
+        "Priority": [
+          "HIGH",
+          "MEDIUM"
+        ],
+        "Task_Type": [
+          "DEVELOPMENT",
+          "TESTING"
+        ],
+        "Start_Date_From": "2026-11-01",
+        "Start_Date_To": "2026-11-30",
+        "Due_Date_From": "2026-11-01",
+        "Due_Date_To": "2026-11-30"
+      },
+      "Pagination": {
+        "Page_Number": 1,
+        "Page_Size": 20
+      },
+      "Sorting": [
+        {
+          "Sort_Field": "Due_Date",
+          "Sort_Order": "ASC"
+        }
+      ]
+    },
+    "Data": {
+      "Item": []
+    }
+  }
+}
