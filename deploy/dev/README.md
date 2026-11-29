@@ -22,6 +22,8 @@ Protect `dev` and review workflow changes. Create a GitHub Environment called `d
 
 Push to `dev`. Actions builds both images, runs all three containers on the runner, checks the frontend and database-backed API, then publishes and deploys by digest. Each release has its own directory; `current` points to the last release that passed host health checks. If activation fails after containers changed, explicitly reactivate the previous good release with `bash /opt/itask-dev/current/activate.sh`. For a later rollback run the same script in the desired prior release directory. This rolls back images/config, not database schema or data.
 
+Check the **Deploy dev** workflow in GitHub Actions for the pushed commit to confirm that both the build and deployment jobs succeed.
+
 ## First login and access
 
 The API creates missing tables on startup. To initialize the repo's test users once after the first deployment:
