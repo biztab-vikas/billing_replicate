@@ -40,9 +40,9 @@ Give developers individual SSH accounts/keys without Docker privileges. From a w
 ## Serve the team at https://dev.biztab.ai
 
 1. At the authoritative DNS provider for `biztab.ai`, add an A record `dev` → `64.227.88.234` (DNS only). Remove any conflicting CNAME or stale AAAA for that name. Permit inbound TCP 80 and 443 in the DigitalOcean and OS firewalls for HTTPS and certificate issuance. Keep 8080 bound to localhost.
-2. Install Caddy 2.8+ as an Ubuntu system service. Verify 80/443 are available first. Using `caddy hash-password` interactively, generate a bcrypt hash for each teammate. As root, create `/etc/caddy/itask-dev.users` containing one `username bcrypt_hash` line per user; use ownership `root:caddy` and mode `0640`. Deliver passwords privately. This authenticates every path, including `/api`.
+2. Install Caddy 2.8+ as an Ubuntu system service. Verify 80/443 are available first. The site and API are publicly accessible without HTTP Basic Authentication; the application's login only checks email.
 3. Install the supplied `deploy/dev/Caddyfile` as `/etc/caddy/itask-dev.caddy`. Import it **once at the top level** of `/etc/caddy/Caddyfile` with `import /etc/caddy/itask-dev.caddy`. Preserve any existing sites. Run `sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`. Caddy obtains and renews the TLS certificate automatically. Configure this proxy once; branch pushes only replace app containers.
-4. Check `curl -I https://dev.biztab.ai/` returns 401, then run `curl -fsS -u YOUR_USERNAME https://dev.biztab.ai/api/health` (prompts for password) and confirm `Database: connected` in the JSON. Each successful push or merged PR into `dev` activates the tested release behind this same URL.
+4. Check `curl -I https://dev.biztab.ai/` succeeds, then run `curl -fsS https://dev.biztab.ai/api/health` and confirm `Database: connected` in the JSON. Each successful push or merged PR into `dev` activates the tested release behind this same URL.
 
 ## Database backup
 

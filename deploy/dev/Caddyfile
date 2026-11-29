@@ -1,7 +1,4 @@
 dev.biztab.ai {
-    basicauth {
-        import /etc/caddy/itask-dev.users
-    }
     header Cache-Control "private, no-store"
     reverse_proxy 127.0.0.1:8080 {
         header_up -Authorization
