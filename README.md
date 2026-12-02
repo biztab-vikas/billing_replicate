@@ -18,6 +18,20 @@ npm run build
 npm run preview
 ```
 
+## Run with Docker
+
+Requirements: Docker Desktop with Docker Compose enabled.
+
+From the repository root, run:
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:8080`. The Compose setup starts the frontend, FastAPI backend, and PostgreSQL database; the backend seeds its test accounts on startup. To stop the containers, press `Ctrl+C`, then run `docker compose down`. The database is kept in a Docker volume between runs.
+
+This configuration is for local development only. It uses a local test database password and the backend's email-only test login, not production authentication.
+
 Quality checks:
 
 ```bash
