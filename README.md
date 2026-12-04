@@ -4,6 +4,8 @@ Responsive iTASK workspace built with React, TypeScript, and Vite. The screens f
 
 ## Run locally
 
+For the shared Ubuntu Droplet, see [dev deployment and GitHub Actions setup](deploy/dev/README.md).
+
 Requirements: Node.js 20.11+ or 22+ and npm.
 
 ```bash

@@ -15,8 +15,8 @@ services:
 
   backend:
     build:
-      context: .
-      dockerfile: backend/backend/Dockerfile
+      context: ./backend/backend
+      dockerfile: Dockerfile
     environment:
       DATABASE_URL: postgresql+psycopg://itask:itask-local-password@db:5432/itask_db
       CORS_ORIGINS: http://localhost:8080

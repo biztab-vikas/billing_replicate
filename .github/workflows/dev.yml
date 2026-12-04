@@ -1,0 +1,72 @@
+name: Deploy dev
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      web: ${{ steps.images.outputs.web }}
+      api: ${{ steps.images.outputs.api }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: images
+        run: |
+          base="ghcr.io/${GITHUB_REPOSITORY,,}"
+          export WEB_IMAGE="$base-web:$GITHUB_SHA" API_IMAGE="$base-api:$GITHUB_SHA"
+          docker build -t "$WEB_IMAGE" .
+          docker build -t "$API_IMAGE" backend/backend
+          export POSTGRES_PASSWORD=$(openssl rand -hex 32)
+          docker volume create itask-dev-pgdata
+          docker compose -f deploy/dev/compose.yaml up -d --wait --wait-timeout 120
+          curl --retry 5 --retry-connrefused -fsS http://localhost:8080/ -o /dev/null
+          curl -fsS http://localhost:8080/api/health | jq -e '.BDOC_Response.Data.Item[0].Database == "connected"'
+          docker push "$WEB_IMAGE"
+          docker push "$API_IMAGE"
+          echo "web=$(docker inspect --format '{{index .RepoDigests 0}}' "$WEB_IMAGE")" >> "$GITHUB_OUTPUT"
+          echo "api=$(docker inspect --format '{{index .RepoDigests 0}}' "$API_IMAGE")" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: build
+    permissions:
+      contents: read
+      packages: read
+    environment:
+      name: dev
+      url: https://dev.biztab.ai
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tested release
+        env:
+          DEST: ${{ vars.DEV_SSH_DEST }}
+          KEY: ${{ secrets.DEV_SSH_KEY }}
+          HOST_KEYS: ${{ vars.DEV_KNOWN_HOSTS }}
+          WEB_IMAGE: ${{ needs.build.outputs.web }}
+          API_IMAGE: ${{ needs.build.outputs.api }}
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$HOST_KEYS" > ~/.ssh/known_hosts
+          opts=(-o BatchMode=yes -o StrictHostKeyChecking=yes)
+          release="/opt/itask-dev/releases/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ssh "${opts[@]}" "$DEST" "mkdir -p '$release'"
+          printf 'WEB_IMAGE=%s\nAPI_IMAGE=%s\n' "$WEB_IMAGE" "$API_IMAGE" > deploy/dev/images.env
+          scp "${opts[@]}" deploy/dev/{compose.yaml,images.env,activate.sh} "$DEST:$release/"
+          printf '%s' "$GHCR_TOKEN" | ssh "${opts[@]}" "$DEST" "set -eu; export DOCKER_CONFIG=\$(mktemp -d); trap 'rm -rf -- \"\$DOCKER_CONFIG\"' EXIT; docker login ghcr.io -u '$GITHUB_ACTOR' --password-stdin && bash '$release/activate.sh'"
