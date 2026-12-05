@@ -38,7 +38,25 @@ LOCAL_PORT=8090 bash start-local.sh
 
 Use `http://localhost:8090` instead. Set `LOCAL_PORT=8090` on subsequent Compose commands too, so they reference the same port configuration.
 
-## 4. Check logs and stop
+## 4. Stop and restart
+
+From the repository root, stop all three services:
+
+```bash
+./stop-local.sh
+```
+
+To stop, rebuild the application images, and start all three services again:
+
+```bash
+./restart-local.sh
+```
+
+For a non-default port, set the port when restarting, for example `LOCAL_PORT=8090 ./restart-local.sh`.
+
+Stopping removes the containers and network, but keeps the database volume. Run `./start-local.sh` to start again. Do not delete the volume unless you deliberately want to erase local database data. Do not delete or regenerate `.env.local-docker` while keeping the volume: PostgreSQL retains the original password. If the file is lost, restore it or recover/reset the database password deliberately.
+
+## 5. Check status and logs
 
 From the repository root:
 
@@ -47,14 +65,9 @@ docker compose --env-file .env.local-docker -f compose.local.yaml ps
 docker compose --env-file .env.local-docker -f compose.local.yaml logs --tail=100 api
 docker compose --env-file .env.local-docker -f compose.local.yaml logs --tail=100 web
 docker compose --env-file .env.local-docker -f compose.local.yaml logs --tail=100 db
-docker compose --env-file .env.local-docker -f compose.local.yaml down
 ```
 
-Alternatively, stop the services with `./stop-local.sh`, or stop, rebuild and start them again with `./restart-local.sh`. For a non-default port, use the same `LOCAL_PORT` when restarting, for example `LOCAL_PORT=8090 ./restart-local.sh`.
-
-Stopping removes the containers and network, but keeps the database volume. Run `bash start-local.sh` to start again. Do not add `-v` or delete the volume unless you deliberately want to erase local database data. Do not delete or regenerate `.env.local-docker` while keeping the volume: PostgreSQL retains the original password. If the file is lost, restore it or recover/reset the database password deliberately.
-
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 - **Docker unavailable:** Start Docker Desktop/the Docker service, and confirm your user has permission to run `docker info`.
 - **Port already allocated:** Stop the other application or start with a different `LOCAL_PORT` as shown above.
