@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import Base, engine
@@ -32,7 +33,8 @@ app.include_router(auth.router, prefix="/api", tags=["Authentication"])
 
 @app.on_event("startup")
 def startup_seed():
-    seed_initial_data()
+    if os.getenv("SEED_ON_STARTUP", "true").lower() == "true":
+        seed_initial_data()
 
 
 @app.get("/")

@@ -4,6 +4,8 @@ Responsive iTASK workspace built with React, TypeScript, and Vite. The screens f
 
 ## Run locally
 
+For the shared Ubuntu Droplet, see [dev deployment and GitHub Actions setup](deploy/dev/README.md).
+
 Requirements: Node.js 20.11+ or 22+ and npm.
 
 ```bash
@@ -17,6 +19,20 @@ Open the local URL printed by Vite. To create and preview a production build:
 npm run build
 npm run preview
 ```
+
+## Run with Docker
+
+Requirements: Docker Desktop with Docker Compose enabled.
+
+From the repository root, run:
+
+```bash
+docker compose up --build
+```
+
+Open `http://localhost:8080`. The Compose setup starts the frontend, FastAPI backend, and PostgreSQL database; the backend seeds its test accounts on startup. To stop the containers, press `Ctrl+C`, then run `docker compose down`. The database is kept in a Docker volume between runs.
+
+This configuration is for local development only. It uses a local test database password and the backend's email-only test login, not production authentication.
 
 Quality checks:
 

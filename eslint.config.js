@@ -5,7 +5,17 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'public/reference'] },
+  {
+    ignores: [
+      'dist',
+      'node_modules',
+      'public/reference',
+      '**/.venv/**',
+      '**/venv/**',
+      '**/__pycache__/**',
+      '**/.pytest_cache/**',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

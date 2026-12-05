@@ -1,0 +1,13 @@
+**
+!package*.json
+!tsconfig*.json
+!index.html
+!vite.config.ts
+!src/
+!src/**
+!public/
+!public/**
+public/reference/
+!deploy/
+!deploy/dev/
+!deploy/dev/nginx.conf
