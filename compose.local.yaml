@@ -1,0 +1,40 @@
+name: itask-workstation
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: itask
+      POSTGRES_USER: itask
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run ./start-local.sh first}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -U, itask, -d, itask]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: ./backend/backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://itask:${POSTGRES_PASSWORD}@db:5432/itask
+      SEED_ON_STARTUP: 'false'
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+  web:
+    build:
+      context: .
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${LOCAL_PORT:-8085}:80'
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  pgdata:
