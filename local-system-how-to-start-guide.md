@@ -67,7 +67,81 @@ docker compose --env-file .env.local-docker -f compose.local.yaml logs --tail=10
 docker compose --env-file .env.local-docker -f compose.local.yaml logs --tail=100 db
 ```
 
-## 6. Troubleshooting
+## 6. Connect to the local database
+
+The database runs inside the `db` container and is not exposed as a network port on your computer by default. Start the app first with `./start-local.sh`.
+
+### Option A: Connect using the terminal
+
+From the repository root, open the PostgreSQL command prompt:
+
+```bash
+docker compose --env-file .env.local-docker -f compose.local.yaml \
+  exec db psql -U itask -d itask
+```
+
+At the `itask=#` prompt, try:
+
+```sql
+SELECT current_database();
+\dt
+SELECT count(*) FROM users;
+\q
+```
+
+`\dt` lists tables; `\q` exits PostgreSQL. Commands that change data affect your local database, so take a backup first if you need to preserve its contents.
+
+### Option B: Connect using a database GUI
+
+For a tool such as DBeaver or pgAdmin, temporarily publish PostgreSQL on your computer's loopback interface. Create a file named `compose.local.db-port.yaml` in the repository root containing:
+
+```yaml
+services:
+  db:
+    ports:
+      - '127.0.0.1:55432:5432'
+```
+
+Then, from the repository root, recreate only the database container with the extra port:
+
+```bash
+docker compose --env-file .env.local-docker -f compose.local.yaml \
+  -f compose.local.db-port.yaml up -d --no-deps --wait db
+```
+
+Use these settings in the GUI:
+
+- **Host:** `127.0.0.1`
+- **Port:** `55432` (choose another free host port in the override file if needed)
+- **Database:** `itask`
+- **Username:** `itask`
+- **Password:** the value of `POSTGRES_PASSWORD` in `.env.local-docker`
+
+Keep the password private; do not share the file or commit it. To remove the extra port again, recreate the database container without the override:
+
+```bash
+docker compose --env-file .env.local-docker -f compose.local.yaml \
+  up -d --no-deps --wait db
+```
+
+The database volume remains intact. Starting or restarting with the provided scripts also uses the base Compose file and removes this temporary port mapping. The API may briefly reconnect while the database container is recreated; check http://localhost:8085/api/health afterward.
+
+## 7. Frequently asked questions
+
+### Where is the local database?
+
+PostgreSQL runs in the `db` Docker container on your computer. Its data is stored in the Docker volume `itask-workstation_pgdata`, separate from the DigitalOcean databases. The container must be running to connect.
+
+### Where are the local database credentials?
+
+- **Database:** `itask`
+- **Username:** `itask`
+- **Password:** the value after `POSTGRES_PASSWORD=` in `.env.local-docker` in the repository root.
+- **GUI host and port:** `127.0.0.1:55432` after enabling the temporary port mapping in section 6.
+
+To view the password on your own computer, run `cat .env.local-docker` from the repository root. Keep the file and password private; do not commit or share them.
+
+## 8. Troubleshooting
 
 - **Docker unavailable:** Start Docker Desktop/the Docker service, and confirm your user has permission to run `docker info`.
 - **Port already allocated:** Stop the other application or start with a different `LOCAL_PORT` as shown above.
