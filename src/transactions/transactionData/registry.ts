@@ -45,7 +45,7 @@ for (const [filePath, record] of Object.entries(modules)) {
   const [roleCode, moduleCode, transactionCode, transactionFile] = filePath.replaceAll('\\', '/').split('/').slice(-4);
   const fileCode = transactionFile?.replace(/\.json$/, '');
   if (roleCode && moduleCode && transactionCode && fileCode === transactionCode) {
-    records.set(`${roleCode}:${moduleCode}:${transactionCode}`, record as TransactionData);
+    records.set(`${roleCode.replace(/_data$/, '')}:${moduleCode}:${transactionCode}`, record as TransactionData);
   }
 }
 
