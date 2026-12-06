@@ -2,7 +2,7 @@
 
 This guide explains how to set up the existing iTask **dev** environment on a new DigitalOcean Ubuntu Droplet and how a push to GitHub deploys it. It is written for a developer who can use a terminal and Git but has not set up a server before.
 
-**Existing dev system:** repository `biztab/itask`, branch `dev`, URL `https://dev.biztab.ai`, Droplet `64.227.88.234`, GitHub environment `dev`. These are examples of the current setup, not instructions to recreate the existing server. Do not rerun the first-time database or DNS steps against it. For a replacement server, agree on the cutover, backups, access, and DNS change with the team first.
+**Existing dev system:** repository `biztab/itask`, branch `dev`, URL `https://itask-dev.biztab.ai`, Droplet `64.227.88.234`, GitHub environment `dev`. These are examples of the current setup, not instructions to recreate the existing server. Do not rerun the first-time database or DNS steps against it. For a replacement server, agree on the cutover, backups, access, and DNS change with the team first.
 
 ## 1. How the system works
 
@@ -99,8 +99,8 @@ The first successful deployment starts PostgreSQL 16 and the API creates missing
 
 ## 6. Set up DNS and HTTPS
 
-1. At the authoritative DNS provider for `biztab.ai`, create an **A** record: name `dev`, IPv4 address `<DROPLET_IP>`. For the current Droplet this is `64.227.88.234`. Resolve any conflicting CNAME or stale AAAA record. If Cloudflare proxying is used, verify its origin points to the VM and set SSL/TLS to **Full (strict)** after the origin certificate is valid. DNS-only can simplify initial certificate troubleshooting. Allow propagation before testing.
-2. Copy `deploy/dev/Caddyfile` from the repository to `/etc/caddy/itask-dev.caddy` on the Droplet. For a different hostname, edit the first line of that copied file. The repository's file points to `dev.biztab.ai` and forwards to loopback port 8080.
+1. At the authoritative DNS provider for `biztab.ai`, create an **A** record: name `itask-dev`, IPv4 address `<DROPLET_IP>`. For the current Droplet this is `64.227.88.234`. Resolve any conflicting CNAME or stale AAAA record. If Cloudflare proxying is used, verify its origin points to the VM and set SSL/TLS to **Full (strict)** after the origin certificate is valid. DNS-only can simplify initial certificate troubleshooting. Allow propagation before testing.
+2. Copy `deploy/dev/Caddyfile` from the repository to `/etc/caddy/itask-dev.caddy` on the Droplet. For a different hostname, edit the first line of that copied file. The repository's file points to `itask-dev.biztab.ai` and forwards to loopback port 8080.
 3. Add `import /etc/caddy/itask-dev.caddy` **once**, at the top level of `/etc/caddy/Caddyfile`. Preserve any other configured sites. On the Droplet:
 
    ```bash
@@ -173,7 +173,7 @@ Enable GitHub Actions and permit the workflow's `GITHUB_TOKEN` to publish/read G
    curl -fsS http://127.0.0.1:8080/api/health
    ```
 
-4. From your workstation, open `https://dev.biztab.ai/` and check `https://dev.biztab.ai/api/health`. The JSON should report `Database: connected`. If a separate access gate has been configured, authenticate through it first.
+4. From your workstation, open `https://itask-dev.biztab.ai/` and check `https://itask-dev.biztab.ai/api/health`. The JSON should report `Database: connected`. If a separate access gate has been configured, authenticate through it first.
 5. On a **new empty** database only, you can initialize the bundled test users once:
 
    ```bash

@@ -2,7 +2,7 @@
 
 This guide walks through creating a fresh QA environment on its **own Ubuntu Droplet**, with database `itask_qa`, URL `https://qa.biztab.ai`, and automatic deployment when code is pushed or merged into the GitHub `qa` branch. It uses the same design as dev: GitHub Actions, Docker Compose, PostgreSQL, Nginx and Caddy.
 
-**This is a guide, not an already deployed environment.** The commands and files below create a new QA setup; they do not change the existing dev Droplet, dev database, dev workflow or `dev.biztab.ai`.
+**This is a guide, not an already deployed environment.** The commands and files below create a new QA setup; they do not change the existing dev Droplet, dev database, dev workflow or `itask-dev.biztab.ai`.
 
 ## 1. What you will build
 
