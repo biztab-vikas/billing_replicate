@@ -25,7 +25,7 @@ export function LoginPage({ onLogin }: { onLogin: (email: string) => Promise<voi
       <a className="login-brand" href="/" aria-label="iTASK home">BIZTAB<span>.</span></a>
       <img className="login-logo" src="/itab-logo.png" alt="iTAB"/>
       <p className="login-eyebrow">ICFAI · iTASK PORTAL</p>
-      <h1 id="login-title">Welcome back TEST</h1>
+      <h1 id="login-title">Welcome back </h1>
       <p className="login-description">Sign in with your registered iTASK email to open your workspace.</p>
       <form className="login-form" onSubmit={submit}>
         <label htmlFor="login-email">Work email</label>
