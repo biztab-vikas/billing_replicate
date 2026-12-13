@@ -97,7 +97,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [projects, setProjects] = useState(seedProjects); const [tasks, setTasks] = useState(seedTasks);
-  const [activityEntries, setActivityEntries] = useState<ActivityRecord[]>((getTransactionData('CON','DA','VDA')?.data.activities ?? []) as ActivityRecord[]);
+  const [activityEntries, setActivityEntries] = useState<ActivityRecord[]>((getTransactionData('CON', 'DA', 'VDA')?.data.activities ?? []) as ActivityRecord[]);
   const [query, setQuery] = useState(''); const [statusFilter, setStatusFilter] = useState('All status'); const [ownerFilter, setOwnerFilter] = useState('');
   const [modal, setModal] = useState<ModalKind>(null);
   const [notice, setNotice] = useState('');
@@ -264,27 +264,27 @@ export default function App() {
       const updated = profileFromForm(data);
       setProfile(updated); localStorage.setItem('itask-profile', JSON.stringify(updated)); toast('Profile updated');
     }
-    if (modal === 'project') { const next=createProjectFromForm(data,`PRJ00${projects.length+1}`); setProjects(current=>[next,...current]); void projectService.create(next); }
-    if (modal === 'task') { const next=createTaskFromForm(data,`TSK-${1100+tasks.length}`,profile.fullName); setTasks(current=>[next,...current]); recordActivity({eventType:'task_created',actor:profile.fullName,taskId:next.id,taskName:next.title,projectName:next.project,action:'created a task',tone:'blue'}); void taskService.create(next); }
+    if (modal === 'project') { const next = createProjectFromForm(data, `PRJ00${projects.length + 1}`); setProjects(current => [next, ...current]); void projectService.create(next); }
+    if (modal === 'task') { const next = createTaskFromForm(data, `TSK-${1100 + tasks.length}`, profile.fullName); setTasks(current => [next, ...current]); recordActivity({ eventType: 'task_created', actor: profile.fullName, taskId: next.id, taskName: next.title, projectName: next.project, action: 'created a task', tone: 'blue' }); void taskService.create(next); }
     if (modal === 'activity') {
-      const entry=activityFromForm(data,profile);
-      const relatedTask=tasks.find(task=>task.id===entry.taskId);
-      const eventType:ActivityRecord['eventType']=entry.activityType==='Blocker'?'blocker_reported':entry.activityType==='Comment'?'comment_added':entry.activityType==='Review update'?'review_updated':'activity_logged';
-      const details=[entry.hours?`${entry.hours} hours logged`:undefined,entry.details].filter(Boolean).join(' · ');
-      recordActivity({eventType,actor:entry.createdBy,taskId:entry.taskId,taskName:relatedTask?.title??entry.summary,projectName:relatedTask?.project,action:`logged ${entry.activityType?.toLowerCase()??'activity'}`,detail:details,tone:eventType==='blocker_reported'?'rose':'blue'});
+      const entry = activityFromForm(data, profile);
+      const relatedTask = tasks.find(task => task.id === entry.taskId);
+      const eventType: ActivityRecord['eventType'] = entry.activityType === 'Blocker' ? 'blocker_reported' : entry.activityType === 'Comment' ? 'comment_added' : entry.activityType === 'Review update' ? 'review_updated' : 'activity_logged';
+      const details = [entry.hours ? `${entry.hours} hours logged` : undefined, entry.details].filter(Boolean).join(' · ');
+      recordActivity({ eventType, actor: entry.createdBy, taskId: entry.taskId, taskName: relatedTask?.title ?? entry.summary, projectName: relatedTask?.project, action: `logged ${entry.activityType?.toLowerCase() ?? 'activity'}`, detail: details, tone: eventType === 'blocker_reported' ? 'rose' : 'blue' });
       void activityService.create(entry); toast('Daily activity saved to your log');
     }
-    if (modal === 'submission') { void submissionService.create(submissionFromForm(data,profile)); toast('Submission sent for review'); }
-    if (modal === 'review') { void reviewService.create(reviewFromForm(data,profile)); toast('Review decision saved'); }
+    if (modal === 'submission') { void submissionService.create(submissionFromForm(data, profile)); toast('Submission sent for review'); }
+    if (modal === 'review') { void reviewService.create(reviewFromForm(data, profile)); toast('Review decision saved'); }
     setSubmitted(true); setModal(null); window.setTimeout(() => setSubmitted(false), 50);
   }
   function updateTask(id: string, change: Partial<Task>) {
-    const currentTask=tasks.find(task=>task.id===id);
-    if(!currentTask) return;
-    const updatedDate=new Date().toISOString();
+    const currentTask = tasks.find(task => task.id === id);
+    if (!currentTask) return;
+    const updatedDate = new Date().toISOString();
     setTasks(prev => prev.map(task => task.id === id ? { ...task, ...change, updatedDate } : task));
-    if(change.status && change.status!==currentTask.status) recordActivity({eventType:'status_changed',actor:profile.fullName,taskId:currentTask.id,taskName:currentTask.title,projectName:currentTask.project,action:'changed task status',oldValue:currentTask.status,newValue:change.status,tone:'amber'});
-    if(change.progress!==undefined && change.progress!==currentTask.progress) recordActivity({eventType:'progress_updated',actor:profile.fullName,taskId:currentTask.id,taskName:currentTask.title,projectName:currentTask.project,action:'updated task progress',oldValue:`${currentTask.progress}%`,newValue:`${change.progress}%`,tone:'blue'});
+    if (change.status && change.status !== currentTask.status) recordActivity({ eventType: 'status_changed', actor: profile.fullName, taskId: currentTask.id, taskName: currentTask.title, projectName: currentTask.project, action: 'changed task status', oldValue: currentTask.status, newValue: change.status, tone: 'amber' });
+    if (change.progress !== undefined && change.progress !== currentTask.progress) recordActivity({ eventType: 'progress_updated', actor: profile.fullName, taskId: currentTask.id, taskName: currentTask.title, projectName: currentTask.project, action: 'updated task progress', oldValue: `${currentTask.progress}%`, newValue: `${change.progress}%`, tone: 'blue' });
     toast('Task updated');
   }
   const activeModule = modules.find(module => module.module_code === activeModuleCode);
@@ -303,49 +303,49 @@ export default function App() {
   const handlePrimary = () => { if (page === 'Projects' && roleCode === 'OWN') openProjectForm(); else if (page === 'My Tasks' && roleCode === 'OWN') openTaskForm(); else if (page === 'My Tasks' || page === 'My Daily Activity') openModal('activity'); else if (page === 'My Submissions') openModal('submission'); else if (page === 'Review Queue') openModal('review'); else toast('Your workspace is up to date'); };
   function saveProject(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); const data = new FormData(e.currentTarget);
-    const next=createProjectFromForm(data,`PRJ${String(projects.length+1).padStart(3,'0')}`);
-    setProjects(current=>[next,...current]); void projectService.create(next); setPage('Projects'); setSelectedAction(null); toast('Project created');
+    const next = createProjectFromForm(data, `PRJ${String(projects.length + 1).padStart(3, '0')}`);
+    setProjects(current => [next, ...current]); void projectService.create(next); setPage('Projects'); setSelectedAction(null); toast('Project created');
   }
   function saveTask(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); const data = new FormData(e.currentTarget);
-    const next=createTaskFromForm(data,`TSK-${1100+tasks.length}`,profile.fullName);
-    setTasks(current=>[next,...current]); recordActivity({eventType:'task_created',actor:profile.fullName,taskId:next.id,taskName:next.title,projectName:next.project,action:'created a task',tone:'blue'}); void taskService.create(next); setPage('My Tasks'); setSelectedAction(null); toast('Task created');
+    const next = createTaskFromForm(data, `TSK-${1100 + tasks.length}`, profile.fullName);
+    setTasks(current => [next, ...current]); recordActivity({ eventType: 'task_created', actor: profile.fullName, taskId: next.id, taskName: next.title, projectName: next.project, action: 'created a task', tone: 'blue' }); void taskService.create(next); setPage('My Tasks'); setSelectedAction(null); toast('Task created');
   }
 
-  if (!auth) return <LoginPage onLogin={handleLogin}/>;
+  if (!auth) return <LoginPage onLogin={handleLogin} />;
 
   const availableRoles = roles.filter(item => auth.roleCodes.includes(item.role_code));
   return <div className="app-shell">
-    {inModule && sidebarOpen && <Sidebar roleCode={roleCode} modules={visibleModules} selectedAction={selectedAction} onClose={closeSidebar} onTransaction={openTransaction}/>}
+    {inModule && sidebarOpen && <Sidebar roleCode={roleCode} modules={visibleModules} selectedAction={selectedAction} onClose={closeSidebar} onTransaction={openTransaction} />}
     <div className="main-column">
-      <Header inModule={inModule} dashboardOnly={page === 'Dashboard'} activeModuleName={activeModule?.module_name} showSearch={page === 'Dashboard' || page === 'Module Dashboard'} sidebarOpen={sidebarOpen} role={role} profile={profile} roles={availableRoles} query={query} profileOpen={profileOpen} unreadNotifications={unreadNotifications} onToggleSidebar={toggleSidebar} onDashboard={() => go('Dashboard')} onQueryChange={setQuery} onProfileToggle={() => setProfileOpen(!profileOpen)} onRoleSelect={code => { setRole(code); setProfileOpen(false); }} onLogout={logout} onNotificationsClick={() => { const module=modules.find(item=>item.module_code==='NTF'); if(module) openModule(module); setNotifications(current=>current.map(notification=>({...notification,read:true}))); }}/>
+      <Header inModule={inModule} dashboardOnly={page === 'Dashboard'} activeModuleName={activeModule?.module_name} showSearch={page === 'Dashboard' || page === 'Module Dashboard'} sidebarOpen={sidebarOpen} role={role} profile={profile} roles={availableRoles} query={query} profileOpen={profileOpen} unreadNotifications={unreadNotifications} onToggleSidebar={toggleSidebar} onDashboard={() => go('Dashboard')} onQueryChange={setQuery} onProfileToggle={() => setProfileOpen(!profileOpen)} onRoleSelect={code => { setRole(code); setProfileOpen(false); }} onLogout={logout} onNotificationsClick={() => { const module = modules.find(item => item.module_code === 'NTF'); if (module) openModule(module); setNotifications(current => current.map(notification => ({ ...notification, read: true }))); }} />
       <main className="workspace" key={`${roleCode}-${page}-${selectedAction?.transaction_code ?? ''}`}>
-        {page !== 'Dashboard' && <div className="page-heading"><div>{page === 'Module Dashboard' ? <button type="button" className="back-dashboard-title" onClick={() => go('Dashboard')}><span>←</span> Back to Dashboard</button> : <><button type="button" className="back-dashboard-link" onClick={() => go('Dashboard')}><span>←</span> Back to Dashboard</button>{!selectedAction && <div className="eyebrow"><span className="eyebrow-dot"/> WORKSPACE OVERVIEW</div>}<h1>{title}<span className="heading-period">.</span></h1>{!selectedAction && <p>{sub}</p>}</>}</div><div className="heading-actions"><div className="date-chip"><span>◷</span> {currentDate}</div>{page !== 'Create Project' && page !== 'Create Task' && <button className="primary-btn" onClick={handlePrimary}>{primaryAction}<span>↗</span></button>}</div></div>}
+        {page !== 'Dashboard' && <div className="page-heading"><div>{page === 'Module Dashboard' ? <button type="button" className="back-dashboard-title" onClick={() => go('Dashboard')}><span>←</span> Back to Dashboard</button> : <><button type="button" className="back-dashboard-link" onClick={() => go('Dashboard')}><span>←</span> Back to Dashboard</button>{!selectedAction && <div className="eyebrow"><span className="eyebrow-dot" /> WORKSPACE OVERVIEW</div>}<h1>{title}<span className="heading-period">.</span></h1>{!selectedAction && <p>{sub}</p>}</>}</div><div className="heading-actions"><div className="date-chip"><span>◷</span> {currentDate}</div>{page !== 'Create Project' && page !== 'Create Task' && <button className="primary-btn" onClick={handlePrimary}>{primaryAction}<span>↗</span></button>}</div></div>}
         {page === 'Dashboard' && <>
-          {dashboardMetrics && <RoleDashboard role={role} modules={modules} shortcuts={homeCards} metrics={dashboardMetrics} query={query} onOpenModule={openModule}/>}
+          {dashboardMetrics && <RoleDashboard role={role} modules={modules} shortcuts={homeCards} metrics={dashboardMetrics} query={query} onOpenModule={openModule} />}
         </>}
-        {page === 'Module Dashboard' && activeModule && <ModuleTransactionDashboard roleCode={roleCode} module={activeModule} query={query} onSelect={openTransaction}/>}
-        {page === 'Create Project' && <CreateProjectPage projectCode={`PRJ${String(projects.length + 1).padStart(3,'0')}`} owner={profile.fullName} formData={getTransactionData(roleCode,activeModule?.module_code??'PTR','CP')?.data.form} onCancel={() => { setPage('Projects'); setSelectedAction(null); }} onSubmit={saveProject}/ >}
-        {page === 'Create Task' && <CreateTaskPage projects={projects} formData={getTransactionData(roleCode,activeModule?.module_code??'TMG','CT')?.data.form} onCancel={() => { setPage('My Tasks'); setSelectedAction(null); }} onSubmit={saveTask}/ >}
-          {page === 'Projects' && <ProjectsPanel rows={visibleProjects} selectionRows={projects} total={filteredProjects.length} query={query} setQuery={setQuery} statusFilter={statusFilter} setStatusFilter={setStatusFilter} ownerFilter={ownerFilter} setOwnerFilter={setOwnerFilter} roleCode={roleCode} moduleCode={activeModuleCode??'PTR'} transactionCode={selectedAction?.transaction_code??'VOP'} onOpen={() => toast('Project details opened')} open={() => roleCode === 'OWN' ? openProjectForm() : toast('Project details opened')} />}
-          {page === 'My Tasks' && <TaskPanel rows={tasks} query={query} setQuery={setQuery} updateTask={updateTask} roleCode={roleCode} moduleCode={activeModuleCode??'MTK'} transactionCode={selectedAction?.transaction_code??'VMT'} />}
-        {page !== 'Dashboard' && page !== 'Module Dashboard' && page !== 'Projects' && page !== 'My Tasks' && <section className="module-layout"><div className="module-main"><ModulePanel page={page} role={role} module={activeModule} transactionCode={selectedAction?.transaction_code??activeModule?.transactions[0]?.transaction_code??''} notifications={notifications} setNotifications={setNotifications} activities={activityEntries} onAction={handlePrimary} onTransaction={openTransaction}/></div></section>}
+        {page === 'Module Dashboard' && activeModule && <ModuleTransactionDashboard roleCode={roleCode} module={activeModule} query={query} onSelect={openTransaction} />}
+        {page === 'Create Project' && <CreateProjectPage projectCode={`PRJ${String(projects.length + 1).padStart(3, '0')}`} owner={profile.fullName} formData={getTransactionData(roleCode, activeModule?.module_code ?? 'PTR', 'CP')?.data.form} onCancel={() => { setPage('Projects'); setSelectedAction(null); }} onSubmit={saveProject} />}
+        {page === 'Create Task' && <CreateTaskPage projects={projects} formData={getTransactionData(roleCode, activeModule?.module_code ?? 'TMG', 'CT')?.data.form} onCancel={() => { setPage('My Tasks'); setSelectedAction(null); }} onSubmit={saveTask} />}
+        {page === 'Projects' && <ProjectsPanel rows={visibleProjects} selectionRows={projects} total={filteredProjects.length} query={query} setQuery={setQuery} statusFilter={statusFilter} setStatusFilter={setStatusFilter} ownerFilter={ownerFilter} setOwnerFilter={setOwnerFilter} roleCode={roleCode} moduleCode={activeModuleCode ?? 'PTR'} transactionCode={selectedAction?.transaction_code ?? 'VOP'} onOpen={() => toast('Project details opened')} open={() => roleCode === 'OWN' ? openProjectForm() : toast('Project details opened')} />}
+        {page === 'My Tasks' && <TaskPanel rows={tasks} query={query} setQuery={setQuery} updateTask={updateTask} roleCode={roleCode} moduleCode={activeModuleCode ?? 'MTK'} transactionCode={selectedAction?.transaction_code ?? 'VMT'} />}
+        {page !== 'Dashboard' && page !== 'Module Dashboard' && page !== 'Projects' && page !== 'My Tasks' && <section className="module-layout"><div className="module-main"><ModulePanel page={page} role={role} module={activeModule} transactionCode={selectedAction?.transaction_code ?? activeModule?.transactions[0]?.transaction_code ?? ''} notifications={notifications} setNotifications={setNotifications} activities={activityEntries} onAction={handlePrimary} onTransaction={openTransaction} /></div></section>}
       </main>
     </div>
     {notice && <div className="toast" role="status"><span>✓</span>{notice}</div>}
     <div className={`itab-assistant ${assistantOpen ? 'is-fullscreen' : ''}`} aria-live="polite">
       {assistantOpen && <section className="itab-chat-panel" role="dialog" aria-modal="true" aria-label="ITAB AI assistant">
-        <header className="itab-chat-header"><span className="itab-chat-logo"><img src="/itab-logo.png" alt=""/></span><div><b>ITAB Assistant</b><small><i/> Your iTASK workspace helper</small></div><button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button></header>
-        {!assistantStarted ? <div className="itab-welcome-screen"><img src="/itab-logo.png" alt="iTAB"/><h1>Hey  {profile.fullName.split(' ')[0]}, how can I help you today?</h1><form className="itab-chat-compose welcome-compose" onSubmit={event => { event.preventDefault(); askAssistant(); }}><input aria-label="Message ITAB" placeholder="Ask ITAB anything..." value={assistantDraft} onChange={event => setAssistantDraft(event.target.value)}/><button type="submit" aria-label="Send message" disabled={!assistantDraft.trim()}>↑</button></form></div> : <>
+        <header className="itab-chat-header"><span className="itab-chat-logo"><img src="/itab-logo.png" alt="" /></span><div><b>ITAB Assistant</b><small><i /> Your Billing workspace helper</small></div><button type="button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant">×</button></header>
+        {!assistantStarted ? <div className="itab-welcome-screen"><img src="/itab-logo.png" alt="iTAB" /><h1>Hey  {profile.fullName.split(' ')[0]}, how can I help you today?</h1><form className="itab-chat-compose welcome-compose" onSubmit={event => { event.preventDefault(); askAssistant(); }}><input aria-label="Message ITAB" placeholder="Ask ITAB anything..." value={assistantDraft} onChange={event => setAssistantDraft(event.target.value)} /><button type="submit" aria-label="Send message" disabled={!assistantDraft.trim()}>↑</button></form></div> : <>
           <div className="itab-chat-body" role="log" aria-label="Conversation"><div className="itab-chat-date">TODAY</div>{assistantMessages.map((message, index) => <div className={`itab-message ${message.from}`} key={`${index}-${message.from}`}><span className="itab-message-avatar">{message.from === 'assistant' ? 'i' : initials(profile.fullName)}</span><p>{message.text}</p></div>)}</div>
-          <form className="itab-chat-compose" onSubmit={event => { event.preventDefault(); askAssistant(); }}><input aria-label="Message ITAB" placeholder="Ask ITAB anything..." value={assistantDraft} onChange={event => setAssistantDraft(event.target.value)}/><button type="submit" aria-label="Send message" disabled={!assistantDraft.trim()}>↑</button><small>ITAB can make mistakes. Check important details.</small></form>
+          <form className="itab-chat-compose" onSubmit={event => { event.preventDefault(); askAssistant(); }}><input aria-label="Message ITAB" placeholder="Ask ITAB anything..." value={assistantDraft} onChange={event => setAssistantDraft(event.target.value)} /><button type="submit" aria-label="Send message" disabled={!assistantDraft.trim()}>↑</button><small>ITAB can make mistakes. Check important details.</small></form>
         </>}
       </section>}
       {!assistantOpen && <div className="itab-welcome-tip">Hey {profile.fullName.split(' ')[0]}! Need a hand?</div>}
-      {!assistantOpen && <button type="button" className="itab-launcher" aria-label="Open ITAB assistant" aria-expanded={assistantOpen} onClick={() => setAssistantOpen(true)}><img src="/itab-logo.png" alt="ITAB AI"/></button>}
+      {!assistantOpen && <button type="button" className="itab-launcher" aria-label="Open ITAB assistant" aria-expanded={assistantOpen} onClick={() => setAssistantOpen(true)}><img src="/itab-logo.png" alt="ITAB AI" /></button>}
     </div>
-    {modal && <WorkspaceModal modal={modal} profile={profile} projects={projects} tasks={tasks} onClose={() => setModal(null)} onSubmit={handleCreate}/> }
-        <span className="sr-only" aria-live="polite">{submitted?'Saved':''}</span>
-    {initialLoading && <div className="startup-loader" aria-live="polite"><div className="q3" role="status" aria-label="Loading ITask">ITask</div></div>}
+    {modal && <WorkspaceModal modal={modal} profile={profile} projects={projects} tasks={tasks} onClose={() => setModal(null)} onSubmit={handleCreate} />}
+    <span className="sr-only" aria-live="polite">{submitted ? 'Saved' : ''}</span>
+    {initialLoading && <div className="startup-loader" aria-live="polite"><div className="q3" role="status" aria-label="Loading ITask">Billing</div></div>}
   </div>;
 }

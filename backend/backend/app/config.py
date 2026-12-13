@@ -11,7 +11,7 @@ def _csv(value: str):
 class Settings:
     database_url: str = os.getenv(
         "DATABASE_URL",
-        "postgresql+psycopg://postgres:postgres@localhost:5432/itask_db",
+        "postgresql://postgres:326122@localhost:5432/itask_db",
     )
     cors_origins: list[str] = None
 

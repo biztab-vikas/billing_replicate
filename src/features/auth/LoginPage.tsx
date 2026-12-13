@@ -24,9 +24,9 @@ export function LoginPage({ onLogin }: { onLogin: (email: string) => Promise<voi
     <section className="login-card" aria-labelledby="login-title">
       <a className="login-brand" href="/" aria-label="iTASK home">BIZTAB<span>.</span></a>
       <img className="login-logo" src="/itab-logo.png" alt="iTAB"/>
-      <p className="login-eyebrow">ICFAI · iTASK PORTAL</p>
+      <p className="login-eyebrow">Bussiness Billing Softwear. </p>
       <h1 id="login-title">Welcome back </h1>
-      <p className="login-description">Sign in with your registered iTASK email to open your workspace.</p>
+      <p className="login-description">Sign in with your registered Billing email to open your workspace.</p>
       <form className="login-form" onSubmit={submit}>
         <label htmlFor="login-email">Work email</label>
         <input
@@ -42,7 +42,7 @@ export function LoginPage({ onLogin }: { onLogin: (email: string) => Promise<voi
         />
         {error && <p className="login-error" role="alert">{error}</p>}
         <button type="submit" disabled={loading}>
-          {loading ? 'Checking account…' : 'Continue to iTASK'}
+          {loading ? 'Checking account…' : 'Continue to Billing'}
           {!loading && <span aria-hidden="true">→</span>}
         </button>
       </form>

@@ -53,7 +53,7 @@ export function Header({
       <div className="top-divider"/>
       <div className="portal-name">
         {dashboardOnly
-          ? <>ICFAI<span className="nav-context-separator">·</span><span className="nav-module-name">iTASK PORTAL</span></>
+          ? <>ICFAI<span className="nav-context-separator">·</span><span className="nav-module-name">Billing Softwear </span></>
           : <>ICFAI{activeModuleName && <><span className="nav-context-separator">·</span><span className="nav-module-name" title={activeModuleName}>{activeModuleName}</span></>}</>}
       </div>
     </div>
